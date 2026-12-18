@@ -101478,9 +101478,5198 @@
      "reason": "validation failed (Sharpe -3.86, 173 trades)"
     }
    ]
+  },
+  "c048f29afa56": {
+   "id": "c048f29afa56",
+   "name": "GA-b0b8f7",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "e56b12d3749c",
+    "3309aba81faf"
+   ],
+   "fingerprint": "17dfbf1bcdb3c26c",
+   "definition": {
+    "name": "GA-b0b8f7",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 48,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "e56b12d3749c",
+     "3309aba81faf"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "c048f29afa56"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 48  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "unstable: profitable in only 3/6 time periods",
+   "results": {
+    "valid": {
+     "total_return": 0.0243,
+     "cagr": 0.0656,
+     "sharpe": 0.4506,
+     "sortino": 0.2243,
+     "max_drawdown": -0.0764,
+     "calmar": 0.8584,
+     "n_trades": 10,
+     "win_rate": 0.4,
+     "profit_factor": 1.2038,
+     "avg_trade": 0.0033,
+     "skew": 4.3929,
+     "kurtosis": 171.3002,
+     "n_bars": 3304,
+     "exposure": 0.1084,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.0722
+    },
+    "stability": [
+     1.54,
+     -0.01,
+     -2.0,
+     -0.56,
+     1.51,
+     1.94
+    ],
+    "train_score": 0.544,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "unstable: profitable in only 3/6 time periods"
+    }
+   ]
+  },
+  "e56b12d3749c": {
+   "id": "e56b12d3749c",
+   "name": "GA-ef0d3a",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "8f0a378d3b3d",
+    "a8d1321b5c93"
+   ],
+   "fingerprint": "33269dd65adf2fdd",
+   "definition": {
+    "name": "GA-ef0d3a",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 48,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "8f0a378d3b3d",
+     "a8d1321b5c93"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "e56b12d3749c"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 48  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "unstable: profitable in only 3/6 time periods",
+   "results": {
+    "valid": {
+     "total_return": 0.0243,
+     "cagr": 0.0656,
+     "sharpe": 0.4506,
+     "sortino": 0.2243,
+     "max_drawdown": -0.0764,
+     "calmar": 0.8584,
+     "n_trades": 10,
+     "win_rate": 0.4,
+     "profit_factor": 1.2038,
+     "avg_trade": 0.0033,
+     "skew": 4.3929,
+     "kurtosis": 171.3002,
+     "n_bars": 3304,
+     "exposure": 0.1084,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.0722
+    },
+    "stability": [
+     1.54,
+     -0.19,
+     -2.0,
+     -0.56,
+     1.51,
+     1.94
+    ],
+    "train_score": 0.497,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "unstable: profitable in only 3/6 time periods"
+    }
+   ]
+  },
+  "565ecf66abad": {
+   "id": "565ecf66abad",
+   "name": "GA-ae5b30",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "8f0a378d3b3d"
+   ],
+   "fingerprint": "8f22146ccc742143",
+   "definition": {
+    "name": "GA-ae5b30",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 24,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "8f0a378d3b3d"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "565ecf66abad"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 24  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.02, 12 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0833,
+     "cagr": -0.206,
+     "sharpe": -2.0213,
+     "sortino": -0.7116,
+     "max_drawdown": -0.1019,
+     "calmar": -2.021,
+     "n_trades": 12,
+     "win_rate": 0.25,
+     "profit_factor": 0.3907,
+     "avg_trade": -0.007,
+     "skew": -3.8454,
+     "kurtosis": 92.8827,
+     "n_bars": 3304,
+     "exposure": 0.0742,
+     "turnover_per_year": 63.632,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.268,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.02, 12 trades)"
+    }
+   ]
+  },
+  "92dd3baf166a": {
+   "id": "92dd3baf166a",
+   "name": "GA-9af450",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "8f0a378d3b3d"
+   ],
+   "fingerprint": "73fec7ab8c3a0bcc",
+   "definition": {
+    "name": "GA-9af450",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 79.201,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 24,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "8f0a378d3b3d"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "92dd3baf166a"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 79.2 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 24  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.85, 11 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0409,
+     "cagr": -0.1047,
+     "sharpe": -0.8467,
+     "sortino": -0.2946,
+     "max_drawdown": -0.1019,
+     "calmar": -1.0273,
+     "n_trades": 11,
+     "win_rate": 0.3636,
+     "profit_factor": 0.6877,
+     "avg_trade": -0.0035,
+     "skew": -1.9674,
+     "kurtosis": 95.5937,
+     "n_bars": 3304,
+     "exposure": 0.0669,
+     "turnover_per_year": 58.3293,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.254,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.85, 11 trades)"
+    }
+   ]
+  },
+  "e55a357ace07": {
+   "id": "e55a357ace07",
+   "name": "GA-ad4c57",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "dfd5ecb56a22",
+    "571207a4d183"
+   ],
+   "fingerprint": "f82654ce1abd8191",
+   "definition": {
+    "name": "GA-ad4c57",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "d1_er_10",
+      "op": ">",
+      "threshold": 0.246,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -0.333,
+      "ref": null
+     },
+     {
+      "feature": "d1_z_20",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "z_close_50"
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     },
+     {
+      "feature": "er_20",
+      "op": "<",
+      "threshold": 0.3,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "z_close_50",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": "xb",
+      "threshold": 0.109,
+      "ref": null
+     }
+    ],
+    "max_hold": 48,
+    "stop_atr": 2.3,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "dfd5ecb56a22",
+     "571207a4d183"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "e55a357ace07"
+   },
+   "math": "LONG  at close t  if  d1_er_10 > 0.246 AND d1_mom_20 < -0.333 AND d1_z_20 crosses below z_close_50  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  z_close_50 > 2 AND er_20 < 0.3  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  z_close_50 crosses above 0 OR z_close_50 crosses below 0.109  OR bars_held >= 48  OR price touches stop 2.30*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "d1_mom_20",
+    "d1_z_20",
+    "er_20",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.95, 27 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.1537,
+     "cagr": -0.3576,
+     "sharpe": -2.946,
+     "sortino": -1.4152,
+     "max_drawdown": -0.1606,
+     "calmar": -2.2262,
+     "n_trades": 27,
+     "win_rate": 0.4444,
+     "profit_factor": 0.4382,
+     "avg_trade": -0.006,
+     "skew": 0.1717,
+     "kurtosis": 81.4942,
+     "n_bars": 3304,
+     "exposure": 0.1068,
+     "turnover_per_year": 143.1719,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.242,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.95, 27 trades)"
+    }
+   ]
+  },
+  "54b5e5b3f893": {
+   "id": "54b5e5b3f893",
+   "name": "GA-deae29",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "8f0a378d3b3d"
+   ],
+   "fingerprint": "e03bfd811bd21333",
+   "definition": {
+    "name": "GA-deae29",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.778,
+      "ref": null
+     }
+    ],
+    "max_hold": 24,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "8f0a378d3b3d"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "54b5e5b3f893"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  vol_ratio crosses below 2.778  OR bars_held >= 24  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "vol_ratio",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.85, 11 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0409,
+     "cagr": -0.1047,
+     "sharpe": -0.8467,
+     "sortino": -0.2946,
+     "max_drawdown": -0.1019,
+     "calmar": -1.0273,
+     "n_trades": 11,
+     "win_rate": 0.3636,
+     "profit_factor": 0.6877,
+     "avg_trade": -0.0035,
+     "skew": -1.9674,
+     "kurtosis": 95.5937,
+     "n_bars": 3304,
+     "exposure": 0.0669,
+     "turnover_per_year": 58.3293,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.174,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.85, 11 trades)"
+    }
+   ]
+  },
+  "9170f2995139": {
+   "id": "9170f2995139",
+   "name": "GA-69f299",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "e56b12d3749c",
+    "44dc3eec23bf"
+   ],
+   "fingerprint": "f507bda61947db3e",
+   "definition": {
+    "name": "GA-69f299",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "mom_24",
+      "op": "<",
+      "threshold": -3.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 24,
+    "stop_atr": 4.71,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "e56b12d3749c",
+     "44dc3eec23bf"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "9170f2995139"
+   },
+   "math": "LONG  at close t  if  mom_24 < -3  AND regime in {sideways, low_volatility, accumulation, distribution}\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 24  OR price touches stop 4.71*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "mom_24",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.85, 11 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0409,
+     "cagr": -0.1047,
+     "sharpe": -0.8467,
+     "sortino": -0.2946,
+     "max_drawdown": -0.1019,
+     "calmar": -1.0273,
+     "n_trades": 11,
+     "win_rate": 0.3636,
+     "profit_factor": 0.6877,
+     "avg_trade": -0.0035,
+     "skew": -1.9674,
+     "kurtosis": 95.5937,
+     "n_bars": 3304,
+     "exposure": 0.0669,
+     "turnover_per_year": 58.3293,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.174,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.85, 11 trades)"
+    }
+   ]
+  },
+  "b9e3e72fa831": {
+   "id": "b9e3e72fa831",
+   "name": "GA-91d669",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "8f0a378d3b3d"
+   ],
+   "fingerprint": "ca21cfe5e73080a5",
+   "definition": {
+    "name": "GA-91d669",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 78.734,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 24,
+    "stop_atr": 6.35,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "8f0a378d3b3d"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "b9e3e72fa831"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.24 AND h4_rsi_14 < 78.73 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 24  OR price touches stop 6.35*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.51, 11 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0269,
+     "cagr": -0.0699,
+     "sharpe": -0.511,
+     "sortino": -0.1873,
+     "max_drawdown": -0.0909,
+     "calmar": -0.7685,
+     "n_trades": 11,
+     "win_rate": 0.3636,
+     "profit_factor": 0.777,
+     "avg_trade": -0.0022,
+     "skew": -1.5657,
+     "kurtosis": 85.9433,
+     "n_bars": 3304,
+     "exposure": 0.0723,
+     "turnover_per_year": 58.3293,
+     "benchmark_return": -0.0722
+    },
+    "train_score": 0.147,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.51, 11 trades)"
+    }
+   ]
+  },
+  "08ec9d85209b": {
+   "id": "08ec9d85209b",
+   "name": "GA-b0b8f7 (BO)",
+   "family": "mean_reversion",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "c048f29afa56"
+   ],
+   "fingerprint": "3fd91b3d44628a53",
+   "definition": {
+    "name": "GA-b0b8f7 (BO)",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -1.8105,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 79.9194,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 48,
+    "stop_atr": 5.86,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 2,
+    "parent_ids": [
+     "c048f29afa56"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "08ec9d85209b"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -1.81 AND h4_rsi_14 < 79.92 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 48  OR price touches stop 5.86*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": 0.0166,
+     "cagr": 0.0447,
+     "sharpe": 0.3615,
+     "sortino": 0.1833,
+     "max_drawdown": -0.0886,
+     "calmar": 0.505,
+     "n_trades": 10,
+     "win_rate": 0.5,
+     "profit_factor": 1.182,
+     "avg_trade": 0.0024,
+     "skew": -0.2138,
+     "kurtosis": 52.4644,
+     "n_bars": 3304,
+     "exposure": 0.1256,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.0722
+    },
+    "stability": [
+     1.54,
+     0.26,
+     -1.87,
+     0.52,
+     2.35,
+     0.98
+    ],
+    "neighbour_sharpe_median": 1.048,
+    "valid_sharpe_2x_costs": -0.198,
+    "train_score": 0.815,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "9c59e41fc9e9": {
+   "id": "9c59e41fc9e9",
+   "name": "GA-ef0d3a (BO)",
+   "family": "mean_reversion",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "e56b12d3749c"
+   ],
+   "fingerprint": "88a83aa3dd02c96e",
+   "definition": {
+    "name": "GA-ef0d3a (BO)",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "z_close_200",
+      "op": ">",
+      "threshold": -2.5722,
+      "ref": null
+     },
+     {
+      "feature": "h4_rsi_14",
+      "op": "<",
+      "threshold": 75.4386,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "mom_168"
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 48,
+    "stop_atr": 5.9,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility",
+     "accumulation",
+     "distribution"
+    ],
+    "version": 2,
+    "parent_ids": [
+     "e56b12d3749c"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "9c59e41fc9e9"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  z_close_200 > -2.572 AND h4_rsi_14 < 75.44 AND d1_mom_20 crosses above mom_168  AND regime in {sideways, low_volatility, accumulation, distribution}\nEXIT  if  no rule  OR bars_held >= 48  OR price touches stop 5.90*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_rsi_14",
+    "mom_168",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": 0.0159,
+     "cagr": 0.0428,
+     "sharpe": 0.3495,
+     "sortino": 0.1772,
+     "max_drawdown": -0.0888,
+     "calmar": 0.4819,
+     "n_trades": 10,
+     "win_rate": 0.5,
+     "profit_factor": 1.1761,
+     "avg_trade": 0.0024,
+     "skew": -0.219,
+     "kurtosis": 52.3971,
+     "n_bars": 3304,
+     "exposure": 0.1256,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.0722
+    },
+    "stability": [
+     1.54,
+     0.08,
+     -1.87,
+     1.17,
+     2.34,
+     0.97
+    ],
+    "neighbour_sharpe_median": 1.286,
+    "valid_sharpe_2x_costs": -0.21,
+    "train_score": 0.903,
+    "symbol": "BTCUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:38+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:38+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "98bb71f0a670": {
+   "id": "98bb71f0a670",
+   "name": "GA-2b1d68",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "77315b0c8c10",
+    "c527710d8fd8"
+   ],
+   "fingerprint": "860cf6fa719dcc73",
+   "definition": {
+    "name": "GA-2b1d68",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     },
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.248,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 72,
+    "stop_atr": 3.92,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "77315b0c8c10",
+     "c527710d8fd8"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "98bb71f0a670"
+   },
+   "math": "LONG  at close t  if  h4_rsi_14 crosses below rsi_14 AND vol_pct_500 < 0.248  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 72  OR price touches stop 3.92*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "h4_rsi_14",
+    "rsi_14",
+    "vol_pct_500"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": 0.0166,
+     "cagr": 0.0446,
+     "sharpe": 0.2957,
+     "sortino": 0.2552,
+     "max_drawdown": -0.1978,
+     "calmar": 0.2253,
+     "n_trades": 23,
+     "win_rate": 0.4348,
+     "profit_factor": 1.0982,
+     "avg_trade": 0.0014,
+     "skew": 0.662,
+     "kurtosis": 28.3043,
+     "n_bars": 3304,
+     "exposure": 0.3738,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     2.28,
+     2.07,
+     1.21,
+     3.25,
+     2.64,
+     -0.43
+    ],
+    "neighbour_sharpe_median": 0.896,
+    "valid_sharpe_2x_costs": -0.321,
+    "train_score": 2.057,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:48+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:48+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "dd5c127deec3": {
+   "id": "dd5c127deec3",
+   "name": "GA-169c7f",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "bc2e3c788df9",
+    "6f1277d70f41"
+   ],
+   "fingerprint": "311511d326ec41c5",
+   "definition": {
+    "name": "GA-169c7f",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.599,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 3.92,
+    "trail": true,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "bc2e3c788df9",
+     "6f1277d70f41"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "dd5c127deec3"
+   },
+   "math": "LONG  at close t  if  h4_rsi_14 crosses below rsi_14  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  vol_ratio crosses below 2.599  OR bars_held >= 96  OR price touches trailing stop 3.92*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "h4_rsi_14",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": 0.0708,
+     "cagr": 0.1988,
+     "sharpe": 0.6812,
+     "sortino": 0.7128,
+     "max_drawdown": -0.2344,
+     "calmar": 0.8481,
+     "n_trades": 39,
+     "win_rate": 0.4103,
+     "profit_factor": 1.2013,
+     "avg_trade": 0.0023,
+     "skew": 1.5413,
+     "kurtosis": 25.767,
+     "n_bars": 3304,
+     "exposure": 0.4722,
+     "turnover_per_year": 204.1525,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     -0.35,
+     2.13,
+     3.81,
+     2.52,
+     2.44,
+     -0.06
+    ],
+    "neighbour_sharpe_median": 1.059,
+    "valid_sharpe_2x_costs": -0.29,
+    "train_score": 1.908,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:48+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:48+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "907763fdebf8": {
+   "id": "907763fdebf8",
+   "name": "GA-83dcd9",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "6f1277d70f41"
+   ],
+   "fingerprint": "b7ee71d3fccfd797",
+   "definition": {
+    "name": "GA-83dcd9",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 40.589,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.599,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 4.53,
+    "trail": true,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "6f1277d70f41"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "907763fdebf8"
+   },
+   "math": "LONG  at close t  if  rsi_14 crosses above 40.59  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  vol_ratio crosses below 2.599  OR bars_held >= 96  OR price touches trailing stop 4.53*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "holdout Sharpe -0.97 <= 0",
+   "results": {
+    "valid": {
+     "total_return": 0.1072,
+     "cagr": 0.3099,
+     "sharpe": 0.9654,
+     "sortino": 0.899,
+     "max_drawdown": -0.1833,
+     "calmar": 1.6907,
+     "n_trades": 27,
+     "win_rate": 0.5556,
+     "profit_factor": 1.3877,
+     "avg_trade": 0.0042,
+     "skew": 1.6352,
+     "kurtosis": 30.8549,
+     "n_bars": 3304,
+     "exposure": 0.3892,
+     "turnover_per_year": 140.5206,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     0.49,
+     3.17,
+     1.24,
+     1.49,
+     3.35,
+     -0.13
+    ],
+    "neighbour_sharpe_median": 1.549,
+    "valid_sharpe_2x_costs": 0.25,
+    "holdout": {
+     "total_return": -0.1227,
+     "cagr": -0.2934,
+     "sharpe": -0.9682,
+     "sortino": -0.7579,
+     "max_drawdown": -0.287,
+     "calmar": -1.022,
+     "n_trades": 26,
+     "win_rate": 0.2308,
+     "profit_factor": 0.7699,
+     "avg_trade": -0.0038,
+     "skew": 2.7311,
+     "kurtosis": 75.8161,
+     "n_bars": 3304,
+     "exposure": 0.2954,
+     "turnover_per_year": 137.8692,
+     "benchmark_return": -0.1917
+    },
+    "benchmark_holdout_sharpe": -0.644,
+    "dsr": 0.0016,
+    "n_trials_accounted": 70,
+    "search_trials_total": 61695,
+    "train_score": 1.612,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:48+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:48+00:00",
+     "status": "rejected",
+     "reason": "holdout Sharpe -0.97 <= 0"
+    }
+   ]
+  },
+  "52f4e0893390": {
+   "id": "52f4e0893390",
+   "name": "GA-cd8680",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "bfe3aeb24e0c"
+   ],
+   "fingerprint": "d878fd961cc1af00",
+   "definition": {
+    "name": "GA-cd8680",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.248,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     },
+     {
+      "feature": "er_20",
+      "op": "<",
+      "threshold": 0.3,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 72,
+    "stop_atr": 3.92,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "bfe3aeb24e0c"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "52f4e0893390"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.248  AND regime in {sideways, low_volatility}\nSHORT at close t  if  z_close_50 > 2 AND er_20 < 0.3  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 72  OR price touches stop 3.92*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "er_20",
+    "vol_pct_500",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "deflated Sharpe 0.01 < 0.95 after 71 holdout tests (could be luck)",
+   "results": {
+    "valid": {
+     "total_return": 0.1189,
+     "cagr": 0.347,
+     "sharpe": 1.0514,
+     "sortino": 0.9996,
+     "max_drawdown": -0.19,
+     "calmar": 1.8265,
+     "n_trades": 23,
+     "win_rate": 0.4783,
+     "profit_factor": 1.4254,
+     "avg_trade": 0.0057,
+     "skew": 0.8219,
+     "kurtosis": 26.2926,
+     "n_bars": 3304,
+     "exposure": 0.4437,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     1.11,
+     1.55,
+     4.17,
+     0.23,
+     3.27,
+     -0.57
+    ],
+    "neighbour_sharpe_median": 0.763,
+    "valid_sharpe_2x_costs": 0.465,
+    "holdout": {
+     "total_return": -0.0145,
+     "cagr": -0.0381,
+     "sharpe": 0.022,
+     "sortino": 0.0185,
+     "max_drawdown": -0.2409,
+     "calmar": -0.1581,
+     "n_trades": 20,
+     "win_rate": 0.25,
+     "profit_factor": 1.0536,
+     "avg_trade": 0.0009,
+     "skew": 3.548,
+     "kurtosis": 94.6226,
+     "n_bars": 3304,
+     "exposure": 0.3344,
+     "turnover_per_year": 106.0533,
+     "benchmark_return": -0.1917
+    },
+    "benchmark_holdout_sharpe": -0.644,
+    "dsr": 0.0083,
+    "n_trials_accounted": 71,
+    "search_trials_total": 61704,
+    "train_score": 1.455,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "deflated Sharpe 0.01 < 0.95 after 71 holdout tests (could be luck)"
+    }
+   ]
+  },
+  "ab08f0ff5fc5": {
+   "id": "ab08f0ff5fc5",
+   "name": "GA-6a5ade",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "bfd0d85b4198"
+   ],
+   "fingerprint": "3c33ed3ca0d4d45a",
+   "definition": {
+    "name": "GA-6a5ade",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 40.589,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 96,
+    "stop_atr": 4.53,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "bfd0d85b4198"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "ab08f0ff5fc5"
+   },
+   "math": "LONG  at close t  if  rsi_14 crosses above 40.59  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 96  OR price touches stop 4.53*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.49, 23 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0834,
+     "cagr": -0.2061,
+     "sharpe": -0.4916,
+     "sortino": -0.4556,
+     "max_drawdown": -0.2304,
+     "calmar": -0.8944,
+     "n_trades": 23,
+     "win_rate": 0.4348,
+     "profit_factor": 0.8219,
+     "avg_trade": -0.0031,
+     "skew": 0.7984,
+     "kurtosis": 26.8365,
+     "n_bars": 3304,
+     "exposure": 0.4377,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.0747
+    },
+    "train_score": 1.44,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.49, 23 trades)"
+    }
+   ]
+  },
+  "bfd0d85b4198": {
+   "id": "bfd0d85b4198",
+   "name": "GA-8405f5",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "74c5ad89874b"
+   ],
+   "fingerprint": "c846cd4c854f6dee",
+   "definition": {
+    "name": "GA-8405f5",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 41.412,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 96,
+    "stop_atr": 4.53,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "74c5ad89874b"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "bfd0d85b4198"
+   },
+   "math": "LONG  at close t  if  rsi_14 crosses above 41.41  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 96  OR price touches stop 4.53*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.27, 24 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0577,
+     "cagr": -0.1457,
+     "sharpe": -0.2684,
+     "sortino": -0.2576,
+     "max_drawdown": -0.2441,
+     "calmar": -0.5971,
+     "n_trades": 24,
+     "win_rate": 0.4167,
+     "profit_factor": 0.903,
+     "avg_trade": -0.0017,
+     "skew": 1.2144,
+     "kurtosis": 27.951,
+     "n_bars": 3304,
+     "exposure": 0.4377,
+     "turnover_per_year": 124.6126,
+     "benchmark_return": -0.0747
+    },
+    "train_score": 1.437,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.27, 24 trades)"
+    }
+   ]
+  },
+  "1ae379f7962e": {
+   "id": "1ae379f7962e",
+   "name": "GA-df67b5",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "bfd0d85b4198"
+   ],
+   "fingerprint": "f6ceae6ff41dd9fe",
+   "definition": {
+    "name": "GA-df67b5",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 41.412,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": ">",
+      "threshold": -0.798,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 96,
+    "stop_atr": 4.53,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "bfd0d85b4198"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "1ae379f7962e"
+   },
+   "math": "LONG  at close t  if  rsi_14 crosses above 41.41 AND d1_mom_20 > -0.798  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  no rule  OR bars_held >= 96  OR price touches stop 4.53*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "h4_adx_14",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "deflated Sharpe 0.10 < 0.95 after 72 holdout tests (could be luck)",
+   "results": {
+    "valid": {
+     "total_return": 0.2454,
+     "cagr": 0.7894,
+     "sharpe": 1.7268,
+     "sortino": 1.5829,
+     "max_drawdown": -0.1523,
+     "calmar": 5.183,
+     "n_trades": 20,
+     "win_rate": 0.5,
+     "profit_factor": 1.873,
+     "avg_trade": 0.0129,
+     "skew": 0.9425,
+     "kurtosis": 26.9332,
+     "n_bars": 3304,
+     "exposure": 0.415,
+     "turnover_per_year": 103.4019,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     -2.72,
+     1.6,
+     2.67,
+     1.3,
+     3.3,
+     1.8
+    ],
+    "neighbour_sharpe_median": 1.219,
+    "valid_sharpe_2x_costs": 1.271,
+    "holdout": {
+     "total_return": 0.1976,
+     "cagr": 0.6131,
+     "sharpe": 1.9424,
+     "sortino": 1.4218,
+     "max_drawdown": -0.1226,
+     "calmar": 5.0002,
+     "n_trades": 11,
+     "win_rate": 0.4545,
+     "profit_factor": 2.6428,
+     "avg_trade": 0.0189,
+     "skew": 5.4761,
+     "kurtosis": 132.5771,
+     "n_bars": 3304,
+     "exposure": 0.2182,
+     "turnover_per_year": 58.3293,
+     "benchmark_return": -0.1917
+    },
+    "benchmark_holdout_sharpe": -0.644,
+    "dsr": 0.0993,
+    "n_trials_accounted": 72,
+    "search_trials_total": 61715,
+    "train_score": 1.412,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "deflated Sharpe 0.10 < 0.95 after 72 holdout tests (could be luck)"
+    }
+   ]
+  },
+  "23e321194279": {
+   "id": "23e321194279",
+   "name": "GA-deae29",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "ab08f0ff5fc5"
+   ],
+   "fingerprint": "3e87acb3cf3b5cdf",
+   "definition": {
+    "name": "GA-deae29",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 40.589,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.778,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 4.53,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "ab08f0ff5fc5"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "23e321194279"
+   },
+   "math": "LONG  at close t  if  rsi_14 crosses above 40.59  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.03  AND regime in {sideways, low_volatility}\nEXIT  if  vol_ratio crosses below 2.778  OR bars_held >= 96  OR price touches stop 4.53*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.49, 23 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0834,
+     "cagr": -0.2061,
+     "sharpe": -0.4916,
+     "sortino": -0.4556,
+     "max_drawdown": -0.2304,
+     "calmar": -0.8944,
+     "n_trades": 23,
+     "win_rate": 0.4348,
+     "profit_factor": 0.8219,
+     "avg_trade": -0.0031,
+     "skew": 0.7984,
+     "kurtosis": 26.8365,
+     "n_bars": 3304,
+     "exposure": 0.4377,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.0747
+    },
+    "train_score": 1.36,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.49, 23 trades)"
+    }
+   ]
+  },
+  "74b1481a87e7": {
+   "id": "74b1481a87e7",
+   "name": "GA-169c7f (BO)",
+   "family": "mean_reversion",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "dd5c127deec3"
+   ],
+   "fingerprint": "53b8dc464d901fb4",
+   "definition": {
+    "name": "GA-169c7f (BO)",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "h4_adx_14",
+      "op": "xa",
+      "threshold": 23.1871,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.6658,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 4.38,
+    "trail": true,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 2,
+    "parent_ids": [
+     "dd5c127deec3"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "74b1481a87e7"
+   },
+   "math": "LONG  at close t  if  h4_rsi_14 crosses below rsi_14  AND regime in {sideways, low_volatility}\nSHORT at close t  if  h4_adx_14 crosses above 23.19  AND regime in {sideways, low_volatility}\nEXIT  if  vol_ratio crosses below 2.666  OR bars_held >= 96  OR price touches trailing stop 4.38*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_adx_14",
+    "h4_rsi_14",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": 0.0134,
+     "cagr": 0.0361,
+     "sharpe": 0.2774,
+     "sortino": 0.2799,
+     "max_drawdown": -0.2284,
+     "calmar": 0.1579,
+     "n_trades": 33,
+     "win_rate": 0.5152,
+     "profit_factor": 1.0701,
+     "avg_trade": 0.0008,
+     "skew": 1.4326,
+     "kurtosis": 26.0881,
+     "n_bars": 3304,
+     "exposure": 0.4585,
+     "turnover_per_year": 172.3366,
+     "benchmark_return": -0.0747
+    },
+    "stability": [
+     -0.49,
+     1.56,
+     4.41,
+     2.94,
+     2.76,
+     -1.06
+    ],
+    "neighbour_sharpe_median": 0.996,
+    "valid_sharpe_2x_costs": -0.548,
+    "train_score": 1.932,
+    "symbol": "ETHUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:49+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:49+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "53d894365b7a": {
+   "id": "53d894365b7a",
+   "name": "GA-91d669",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "2b79503bef9a"
+   ],
+   "fingerprint": "a87ab57da4541767",
+   "definition": {
+    "name": "GA-91d669",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -2.927,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 2.7,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "2b79503bef9a"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "53d894365b7a"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0\nEXIT  if  vol_ratio > 2 OR h4_mom_42 crosses above -2.927  OR bars_held >= 96  OR price touches stop 2.70*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_mom_42",
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.79, 28 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.225,
+     "cagr": -0.4912,
+     "sharpe": -1.7945,
+     "sortino": -1.5019,
+     "max_drawdown": -0.3262,
+     "calmar": -1.5057,
+     "n_trades": 28,
+     "win_rate": 0.2857,
+     "profit_factor": 0.509,
+     "avg_trade": -0.0086,
+     "skew": 0.7701,
+     "kurtosis": 54.8058,
+     "n_bars": 3304,
+     "exposure": 0.3456,
+     "turnover_per_year": 145.8232,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.64,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.79, 28 trades)"
+    }
+   ]
+  },
+  "29e5ebf089a4": {
+   "id": "29e5ebf089a4",
+   "name": "GA-169c7f",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "2b79503bef9a",
+    "6fe913ac450e"
+   ],
+   "fingerprint": "5e31edd6e8623396",
+   "definition": {
+    "name": "GA-169c7f",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.028,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 48,
+    "stop_atr": 2,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "2b79503bef9a",
+     "6fe913ac450e"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "29e5ebf089a4"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0.028\nEXIT  if  vol_ratio > 2  OR bars_held >= 48  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.32, 41 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2268,
+     "cagr": -0.4944,
+     "sharpe": -2.3179,
+     "sortino": -2.0317,
+     "max_drawdown": -0.3133,
+     "calmar": -1.5779,
+     "n_trades": 41,
+     "win_rate": 0.2195,
+     "profit_factor": 0.5584,
+     "avg_trade": -0.0059,
+     "skew": 1.1799,
+     "kurtosis": 26.4922,
+     "n_bars": 3304,
+     "exposure": 0.2951,
+     "turnover_per_year": 214.7579,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.326,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.32, 41 trades)"
+    }
+   ]
+  },
+  "3ec2fed44c8e": {
+   "id": "3ec2fed44c8e",
+   "name": "GA-68769f",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "fdf91c2e9326"
+   ],
+   "fingerprint": "1d100d8013175960",
+   "definition": {
+    "name": "GA-68769f",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 2,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "fdf91c2e9326"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "3ec2fed44c8e"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0\nEXIT  if  vol_ratio > 2  OR bars_held >= 96  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.08, 36 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2999,
+     "cagr": -0.6115,
+     "sharpe": -3.0807,
+     "sortino": -2.746,
+     "max_drawdown": -0.372,
+     "calmar": -1.6439,
+     "n_trades": 36,
+     "win_rate": 0.1667,
+     "profit_factor": 0.392,
+     "avg_trade": -0.0096,
+     "skew": 0.9776,
+     "kurtosis": 25.5134,
+     "n_bars": 3304,
+     "exposure": 0.3281,
+     "turnover_per_year": 188.2446,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.318,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.08, 36 trades)"
+    }
+   ]
+  },
+  "4abd17999c2f": {
+   "id": "4abd17999c2f",
+   "name": "GA-d9fa11",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "168398cfaab7",
+    "4ef96d73fb76"
+   ],
+   "fingerprint": "964cd9fe70827174",
+   "definition": {
+    "name": "GA-d9fa11",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "mom_168",
+      "op": ">",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "z_close_200",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": "d1_z_20"
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.028,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 48,
+    "stop_atr": 4,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "168398cfaab7",
+     "4ef96d73fb76"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "4abd17999c2f"
+   },
+   "math": "LONG  at close t  if  mom_168 > 0.5 AND z_close_200 < d1_z_20\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0.028\nEXIT  if  vol_ratio > 2  OR bars_held >= 48  OR price touches stop 4.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_z_20",
+    "mom_168",
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -0.78, 30 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.1099,
+     "cagr": -0.2655,
+     "sharpe": -0.7833,
+     "sortino": -0.7513,
+     "max_drawdown": -0.3087,
+     "calmar": -0.8603,
+     "n_trades": 30,
+     "win_rate": 0.3667,
+     "profit_factor": 0.8116,
+     "avg_trade": -0.0032,
+     "skew": 0.5534,
+     "kurtosis": 19.3162,
+     "n_bars": 3304,
+     "exposure": 0.4098,
+     "turnover_per_year": 156.4286,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.275,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -0.78, 30 trades)"
+    }
+   ]
+  },
+  "2b79503bef9a": {
+   "id": "2b79503bef9a",
+   "name": "GA-ab3741",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "3ec2fed44c8e"
+   ],
+   "fingerprint": "c393110abdfd2c89",
+   "definition": {
+    "name": "GA-ab3741",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -2.927,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 2,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "3ec2fed44c8e"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "2b79503bef9a"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0\nEXIT  if  vol_ratio > 2 OR h4_mom_42 crosses above -2.927  OR bars_held >= 96  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "h4_mom_42",
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.08, 36 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2999,
+     "cagr": -0.6115,
+     "sharpe": -3.0807,
+     "sortino": -2.746,
+     "max_drawdown": -0.372,
+     "calmar": -1.6439,
+     "n_trades": 36,
+     "win_rate": 0.1667,
+     "profit_factor": 0.392,
+     "avg_trade": -0.0096,
+     "skew": 0.9776,
+     "kurtosis": 25.5134,
+     "n_bars": 3304,
+     "exposure": 0.3281,
+     "turnover_per_year": 188.2446,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.238,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.08, 36 trades)"
+    }
+   ]
+  },
+  "be73885da157": {
+   "id": "be73885da157",
+   "name": "GA-90d9e9",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "b92c8efec45c",
+    "707135dcac92"
+   ],
+   "fingerprint": "8b7b27c8e9aa4039",
+   "definition": {
+    "name": "GA-90d9e9",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "xb",
+      "threshold": 54.621,
+      "ref": null
+     },
+     {
+      "feature": "rsi_3",
+      "op": ">",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.338,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.139,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 3.14,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "b92c8efec45c",
+     "707135dcac92"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "be73885da157"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  h4_rsi_14 crosses below 54.62 AND rsi_3 > rsi_14\nEXIT  if  d1_er_10 crosses below 0.338 OR vol_ratio > 1.139  OR bars_held >= 168  OR price touches trailing stop 3.14*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "h4_rsi_14",
+    "rsi_14",
+    "rsi_3",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.41, 23 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.074,
+     "cagr": -0.1843,
+     "sharpe": -1.4104,
+     "sortino": -0.5543,
+     "max_drawdown": -0.154,
+     "calmar": -1.1969,
+     "n_trades": 23,
+     "win_rate": 0.3478,
+     "profit_factor": 0.6597,
+     "avg_trade": -0.0031,
+     "skew": -1.9969,
+     "kurtosis": 90.1428,
+     "n_bars": 3304,
+     "exposure": 0.0808,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.225,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.41, 23 trades)"
+    }
+   ]
+  },
+  "04dd75d8c5ca": {
+   "id": "04dd75d8c5ca",
+   "name": "GA-2056f3",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "be73885da157"
+   ],
+   "fingerprint": "e2f2395d0a2c6e1c",
+   "definition": {
+    "name": "GA-2056f3",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "h4_rsi_14",
+      "op": "xb",
+      "threshold": 54.621,
+      "ref": null
+     },
+     {
+      "feature": "rsi_3",
+      "op": ">",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.338,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.139,
+      "ref": null
+     }
+    ],
+    "max_hold": 336,
+    "stop_atr": 3.14,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "be73885da157"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "04dd75d8c5ca"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  h4_rsi_14 crosses below 54.62 AND rsi_3 > rsi_14\nEXIT  if  d1_er_10 crosses below 0.338 OR vol_ratio > 1.139  OR bars_held >= 336  OR price touches trailing stop 3.14*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "h4_rsi_14",
+    "rsi_14",
+    "rsi_3",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.41, 23 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.074,
+     "cagr": -0.1843,
+     "sharpe": -1.4104,
+     "sortino": -0.5543,
+     "max_drawdown": -0.154,
+     "calmar": -1.1969,
+     "n_trades": 23,
+     "win_rate": 0.3478,
+     "profit_factor": 0.6597,
+     "avg_trade": -0.0031,
+     "skew": -1.9969,
+     "kurtosis": 90.1428,
+     "n_bars": 3304,
+     "exposure": 0.0808,
+     "turnover_per_year": 119.3099,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.225,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.41, 23 trades)"
+    }
+   ]
+  },
+  "6f5989816d5e": {
+   "id": "6f5989816d5e",
+   "name": "GA-bbde18",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "fdf91c2e9326"
+   ],
+   "fingerprint": "74adc9b28fb55ae2",
+   "definition": {
+    "name": "GA-bbde18",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 2,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "fdf91c2e9326"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "6f5989816d5e"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.2 AND pctb_20 > 1  AND regime in {sideways, low_volatility}\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0  AND regime in {sideways, low_volatility}\nEXIT  if  vol_ratio > 2  OR bars_held >= 96  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.13, 32 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.1393,
+     "cagr": -0.3282,
+     "sharpe": -1.1264,
+     "sortino": -1.014,
+     "max_drawdown": -0.2139,
+     "calmar": -1.5343,
+     "n_trades": 32,
+     "win_rate": 0.2188,
+     "profit_factor": 0.682,
+     "avg_trade": -0.0043,
+     "skew": 2.4793,
+     "kurtosis": 54.1772,
+     "n_bars": 3304,
+     "exposure": 0.3084,
+     "turnover_per_year": 167.0339,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.197,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.13, 32 trades)"
+    }
+   ]
+  },
+  "c0892084a574": {
+   "id": "c0892084a574",
+   "name": "GA-8d6009",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "43589570ffcb"
+   ],
+   "fingerprint": "0e1259d1a12cc935",
+   "definition": {
+    "name": "GA-8d6009",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "mom_168",
+      "op": ">",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 69.26,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.028,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.069,
+      "ref": null
+     }
+    ],
+    "max_hold": 48,
+    "stop_atr": 4,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "43589570ffcb"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "c0892084a574"
+   },
+   "math": "LONG  at close t  if  mom_168 > 0.5 AND rsi_14 > 69.26\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0.028\nEXIT  if  vol_ratio > 2.069  OR bars_held >= 48  OR price touches stop 4.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "mom_168",
+    "pctb_20",
+    "rsi_14",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.69, 34 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2017,
+     "cagr": -0.4496,
+     "sharpe": -1.6875,
+     "sortino": -1.5564,
+     "max_drawdown": -0.3459,
+     "calmar": -1.2998,
+     "n_trades": 34,
+     "win_rate": 0.4412,
+     "profit_factor": 0.6476,
+     "avg_trade": -0.0061,
+     "skew": 0.4856,
+     "kurtosis": 20.911,
+     "n_bars": 3304,
+     "exposure": 0.3862,
+     "turnover_per_year": 177.6392,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.179,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.69, 34 trades)"
+    }
+   ]
+  },
+  "169941fdd2d4": {
+   "id": "169941fdd2d4",
+   "name": "GA-169c7f (BO)",
+   "family": "volatility",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "29e5ebf089a4"
+   ],
+   "fingerprint": "efb8129d679a110a",
+   "definition": {
+    "name": "GA-169c7f (BO)",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.028,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 48,
+    "stop_atr": 2.0,
+    "trail": false,
+    "regimes": null,
+    "version": 2,
+    "parent_ids": [
+     "29e5ebf089a4"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "169941fdd2d4"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0.028\nEXIT  if  vol_ratio > 2  OR bars_held >= 48  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.32, 41 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2268,
+     "cagr": -0.4944,
+     "sharpe": -2.3179,
+     "sortino": -2.0317,
+     "max_drawdown": -0.3133,
+     "calmar": -1.5779,
+     "n_trades": 41,
+     "win_rate": 0.2195,
+     "profit_factor": 0.5584,
+     "avg_trade": -0.0059,
+     "skew": 1.1799,
+     "kurtosis": 26.4922,
+     "n_bars": 3304,
+     "exposure": 0.2951,
+     "turnover_per_year": 214.7579,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.326,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:42:59+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:42:59+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.32, 41 trades)"
+    }
+   ]
+  },
+  "81c4743dc18f": {
+   "id": "81c4743dc18f",
+   "name": "GA-68769f (BO)",
+   "family": "volatility",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "3ec2fed44c8e"
+   ],
+   "fingerprint": "d24d6c8369959e46",
+   "definition": {
+    "name": "GA-68769f (BO)",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.17,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": ">",
+      "threshold": 1.0,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 2.0,
+    "trail": false,
+    "regimes": null,
+    "version": 2,
+    "parent_ids": [
+     "3ec2fed44c8e"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "81c4743dc18f"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.17 AND pctb_20 > 1\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0\nEXIT  if  vol_ratio > 2  OR bars_held >= 96  OR price touches stop 2.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.08, 36 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.2999,
+     "cagr": -0.6115,
+     "sharpe": -3.0807,
+     "sortino": -2.746,
+     "max_drawdown": -0.372,
+     "calmar": -1.6439,
+     "n_trades": 36,
+     "win_rate": 0.1667,
+     "profit_factor": 0.392,
+     "avg_trade": -0.0096,
+     "skew": 0.9776,
+     "kurtosis": 25.5134,
+     "n_bars": 3304,
+     "exposure": 0.3281,
+     "turnover_per_year": 188.2446,
+     "benchmark_return": -0.1273
+    },
+    "train_score": 1.318,
+    "symbol": "SOLUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:00+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:00+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.08, 36 trades)"
+    }
+   ]
+  },
+  "87251b75556c": {
+   "id": "87251b75556c",
+   "name": "GA-9b3e1b",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "e2bef7f459f4",
+    "b3d7414be084"
+   ],
+   "fingerprint": "7b5995f776bae5d1",
+   "definition": {
+    "name": "GA-9b3e1b",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 0.0,
+      "ref": "rsi_3"
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 1.118,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "structure",
+      "op": "<",
+      "threshold": -0.948,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "er_20"
+     }
+    ],
+    "max_hold": 72,
+    "stop_atr": 4.04,
+    "trail": false,
+    "regimes": [
+     "high_volatility",
+     "panic_selling",
+     "short_squeeze"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "e2bef7f459f4",
+     "b3d7414be084"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "87251b75556c"
+   },
+   "math": "LONG  at close t  if  rsi_14 > rsi_3 AND z_close_50 > 1.118  AND regime in {high_volatility, panic_selling, short_squeeze}\nSHORT at close t  if  structure < -0.948  AND regime in {high_volatility, panic_selling, short_squeeze}\nEXIT  if  d1_er_10 crosses below er_20  OR bars_held >= 72  OR price touches stop 4.04*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "er_20",
+    "rsi_14",
+    "rsi_3",
+    "structure",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "unstable: profitable in only 3/6 time periods",
+   "results": {
+    "valid": {
+     "total_return": 0.0658,
+     "cagr": 0.184,
+     "sharpe": 0.8665,
+     "sortino": 0.3477,
+     "max_drawdown": -0.1146,
+     "calmar": 1.6057,
+     "n_trades": 10,
+     "win_rate": 0.4,
+     "profit_factor": 1.5331,
+     "avg_trade": 0.0081,
+     "skew": -3.4708,
+     "kurtosis": 138.9331,
+     "n_bars": 3304,
+     "exposure": 0.1077,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.1107
+    },
+    "stability": [
+     -0.65,
+     -0.31,
+     -0.76,
+     1.14,
+     2.36,
+     1.32
+    ],
+    "train_score": 0.3,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "unstable: profitable in only 3/6 time periods"
+    }
+   ]
+  },
+  "c95bbec7ed69": {
+   "id": "c95bbec7ed69",
+   "name": "GA-d677d6",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "dc2909e3d646"
+   ],
+   "fingerprint": "314b17c02598ea85",
+   "definition": {
+    "name": "GA-d677d6",
+    "family": "volatility",
+    "long_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.845,
+      "ref": null
+     },
+     {
+      "feature": "z_close_200",
+      "op": "xb",
+      "threshold": 2.724,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "pctb_20",
+      "op": "xa",
+      "threshold": 1.112,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 49.708,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -1.137,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "rsi_14",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": "rsi_14"
+     }
+    ],
+    "max_hold": 12,
+    "stop_atr": 3.7,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "dc2909e3d646"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "c95bbec7ed69"
+   },
+   "math": "LONG  at close t  if  vol_pct_500 < 0.845 AND z_close_200 crosses below 2.724  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  pctb_20 crosses above 1.112 AND rsi_14 > 49.71 AND d1_mom_20 < -1.137  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  rsi_14 < rsi_14  OR bars_held >= 12  OR price touches stop 3.70*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_mom_20",
+    "pctb_20",
+    "rsi_14",
+    "vol_pct_500",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.91, 8 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0357,
+     "cagr": -0.092,
+     "sharpe": -1.9058,
+     "sortino": -0.5422,
+     "max_drawdown": -0.0506,
+     "calmar": -1.8176,
+     "n_trades": 8,
+     "win_rate": 0.25,
+     "profit_factor": 0.3745,
+     "avg_trade": -0.0045,
+     "skew": -1.3666,
+     "kurtosis": 110.5277,
+     "n_bars": 3304,
+     "exposure": 0.0285,
+     "turnover_per_year": 42.4213,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.217,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.91, 8 trades)"
+    }
+   ]
+  },
+  "dd07b0effff5": {
+   "id": "dd07b0effff5",
+   "name": "GA-36492f",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "9afe70d29408",
+    "84519cad4c28"
+   ],
+   "fingerprint": "2dc8596dff16604a",
+   "definition": {
+    "name": "GA-36492f",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "pctb_20",
+      "op": "xa",
+      "threshold": 1.112,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 49.708,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -0.251,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "er_20"
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 3.14,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "9afe70d29408",
+     "84519cad4c28"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "dd07b0effff5"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  pctb_20 crosses above 1.112 AND rsi_14 > 49.71 AND d1_mom_20 < -0.251\nEXIT  if  d1_er_10 crosses below er_20  OR bars_held >= 168  OR price touches trailing stop 3.14*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "d1_mom_20",
+    "er_20",
+    "pctb_20",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "fragile: nearby parameters give Sharpe -1.41 vs 0.21 (knife-edge fit)",
+   "results": {
+    "valid": {
+     "total_return": 0.0056,
+     "cagr": 0.0149,
+     "sharpe": 0.2096,
+     "sortino": 0.085,
+     "max_drawdown": -0.0511,
+     "calmar": 0.2913,
+     "n_trades": 18,
+     "win_rate": 0.3889,
+     "profit_factor": 1.0736,
+     "avg_trade": 0.0004,
+     "skew": 2.8525,
+     "kurtosis": 126.4081,
+     "n_bars": 3304,
+     "exposure": 0.0611,
+     "turnover_per_year": 95.4479,
+     "benchmark_return": -0.1107
+    },
+    "stability": [
+     0.67,
+     -0.96,
+     -3.16,
+     0.61,
+     0.47,
+     1.12
+    ],
+    "neighbour_sharpe_median": -1.411,
+    "train_score": 0.108,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "fragile: nearby parameters give Sharpe -1.41 vs 0.21 (knife-edge fit)"
+    }
+   ]
+  },
+  "f2b697e3444c": {
+   "id": "f2b697e3444c",
+   "name": "GA-04efef",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "e6b26d14f6fa"
+   ],
+   "fingerprint": "885b3af33bcacaec",
+   "definition": {
+    "name": "GA-04efef",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_50",
+      "op": "<",
+      "threshold": -2.0,
+      "ref": null
+     },
+     {
+      "feature": "er_20",
+      "op": "xb",
+      "threshold": 0.321,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 2.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 96,
+    "stop_atr": 3,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "e6b26d14f6fa"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "f2b697e3444c"
+   },
+   "math": "LONG  at close t  if  z_close_50 < -2 AND er_20 crosses below 0.321\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 < 0\nEXIT  if  vol_ratio > 2  OR bars_held >= 96  OR price touches stop 3.00*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "er_20",
+    "pctb_20",
+    "vol_pct_500",
+    "vol_ratio",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.53, 21 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0978,
+     "cagr": -0.2389,
+     "sharpe": -1.5257,
+     "sortino": -1.1888,
+     "max_drawdown": -0.1385,
+     "calmar": -1.7245,
+     "n_trades": 21,
+     "win_rate": 0.2857,
+     "profit_factor": 0.6051,
+     "avg_trade": -0.0047,
+     "skew": 0.3488,
+     "kurtosis": 26.9761,
+     "n_bars": 3304,
+     "exposure": 0.2685,
+     "turnover_per_year": 108.7046,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.068,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.53, 21 trades)"
+    }
+   ]
+  },
+  "bfa2b38a7187": {
+   "id": "bfa2b38a7187",
+   "name": "GA-b7e7c2",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "c56cad80321a"
+   ],
+   "fingerprint": "8a842bc1dcb54cf0",
+   "definition": {
+    "name": "GA-b7e7c2",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "pctb_20",
+      "op": "xa",
+      "threshold": 1.112,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 49.708,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -0.251,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.338,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.139,
+      "ref": null
+     }
+    ],
+    "max_hold": 126,
+    "stop_atr": 3.49,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "c56cad80321a"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "bfa2b38a7187"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  pctb_20 crosses above 1.112 AND rsi_14 > 49.71 AND d1_mom_20 < -0.251\nEXIT  if  d1_er_10 crosses below 0.338 OR vol_ratio > 1.139  OR bars_held >= 126  OR price touches trailing stop 3.49*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "d1_mom_20",
+    "pctb_20",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.16, 18 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.1016,
+     "cagr": -0.2474,
+     "sharpe": -3.1598,
+     "sortino": -1.1787,
+     "max_drawdown": -0.105,
+     "calmar": -2.3563,
+     "n_trades": 18,
+     "win_rate": 0.2222,
+     "profit_factor": 0.3044,
+     "avg_trade": -0.0059,
+     "skew": 1.6533,
+     "kurtosis": 147.5244,
+     "n_bars": 3304,
+     "exposure": 0.0545,
+     "turnover_per_year": 95.4479,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.062,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.16, 18 trades)"
+    }
+   ]
+  },
+  "6bcba5520634": {
+   "id": "6bcba5520634",
+   "name": "GA-ae86bb",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "d5ae7ea470e8"
+   ],
+   "fingerprint": "33a69eeb55248465",
+   "definition": {
+    "name": "GA-ae86bb",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "pctb_20",
+      "op": "xa",
+      "threshold": 1.112,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 49.708,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -0.251,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.338,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.177,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 3.14,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "d5ae7ea470e8"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "6bcba5520634"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  pctb_20 crosses above 1.112 AND rsi_14 > 49.71 AND d1_mom_20 < -0.251\nEXIT  if  d1_er_10 crosses below 0.338 OR vol_ratio > 1.177  OR bars_held >= 168  OR price touches trailing stop 3.14*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "d1_mom_20",
+    "pctb_20",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.31, 18 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0758,
+     "cagr": -0.1885,
+     "sharpe": -2.3069,
+     "sortino": -0.8907,
+     "max_drawdown": -0.0844,
+     "calmar": -2.2335,
+     "n_trades": 18,
+     "win_rate": 0.2222,
+     "profit_factor": 0.4423,
+     "avg_trade": -0.0043,
+     "skew": 2.2121,
+     "kurtosis": 140.7415,
+     "n_bars": 3304,
+     "exposure": 0.0575,
+     "turnover_per_year": 95.4479,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.021,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.31, 18 trades)"
+    }
+   ]
+  },
+  "23c0cd6100b8": {
+   "id": "23c0cd6100b8",
+   "name": "GA-42c422",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "6bcba5520634"
+   ],
+   "fingerprint": "eb5f80078c7a6746",
+   "definition": {
+    "name": "GA-42c422",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "pctb_20",
+      "op": "xa",
+      "threshold": 1.112,
+      "ref": null
+     },
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 55.1,
+      "ref": null
+     },
+     {
+      "feature": "d1_mom_20",
+      "op": "<",
+      "threshold": -0.251,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.338,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.177,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 3.14,
+    "trail": true,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "6bcba5520634"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "23c0cd6100b8"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  pctb_20 crosses above 1.112 AND rsi_14 > 55.1 AND d1_mom_20 < -0.251\nEXIT  if  d1_er_10 crosses below 0.338 OR vol_ratio > 1.177  OR bars_held >= 168  OR price touches trailing stop 3.14*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "d1_mom_20",
+    "pctb_20",
+    "rsi_14",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -2.31, 18 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0758,
+     "cagr": -0.1885,
+     "sharpe": -2.3069,
+     "sortino": -0.8907,
+     "max_drawdown": -0.0844,
+     "calmar": -2.2335,
+     "n_trades": 18,
+     "win_rate": 0.2222,
+     "profit_factor": 0.4423,
+     "avg_trade": -0.0043,
+     "skew": 2.2121,
+     "kurtosis": 140.7415,
+     "n_bars": 3304,
+     "exposure": 0.0575,
+     "turnover_per_year": 95.4479,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.021,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -2.31, 18 trades)"
+    }
+   ]
+  },
+  "d4b002c01b89": {
+   "id": "d4b002c01b89",
+   "name": "GA-b867b4 (BO)",
+   "family": "mean_reversion",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "93a541a54bdb"
+   ],
+   "fingerprint": "56d7db065d60560a",
+   "definition": {
+    "name": "GA-b867b4 (BO)",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_200",
+      "op": "xa",
+      "threshold": 1.6477,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "d1_er_10",
+      "op": ">",
+      "threshold": 0.087,
+      "ref": null
+     },
+     {
+      "feature": "ret_1",
+      "op": "<",
+      "threshold": -2.2196,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 48,
+    "stop_atr": 4.77,
+    "trail": false,
+    "regimes": null,
+    "version": 2,
+    "parent_ids": [
+     "93a541a54bdb"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "d4b002c01b89"
+   },
+   "math": "LONG  at close t  if  z_close_200 crosses above 1.648\nSHORT at close t  if  d1_er_10 > 0.087 AND ret_1 < -2.22\nEXIT  if  no rule  OR bars_held >= 48  OR price touches stop 4.77*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "ret_1",
+    "z_close_200"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.43, 46 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.3273,
+     "cagr": -0.6505,
+     "sharpe": -3.4301,
+     "sortino": -3.4147,
+     "max_drawdown": -0.341,
+     "calmar": -1.9074,
+     "n_trades": 46,
+     "win_rate": 0.3696,
+     "profit_factor": 0.4166,
+     "avg_trade": -0.0083,
+     "skew": -0.1282,
+     "kurtosis": 16.751,
+     "n_bars": 3304,
+     "exposure": 0.5145,
+     "turnover_per_year": 243.9225,
+     "benchmark_return": -0.1107
+    },
+    "train_score": 0.599,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:07+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:07+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.43, 46 trades)"
+    }
+   ]
+  },
+  "fb910d7e7de2": {
+   "id": "fb910d7e7de2",
+   "name": "GA-9b3e1b (BO)",
+   "family": "mean_reversion",
+   "version": 2,
+   "origin": "bayesian",
+   "parents": [
+    "87251b75556c"
+   ],
+   "fingerprint": "4c20f18e1fcb9318",
+   "definition": {
+    "name": "GA-9b3e1b (BO)",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "rsi_14",
+      "op": ">",
+      "threshold": 0.0,
+      "ref": "rsi_3"
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 0.7861,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "structure",
+      "op": "<",
+      "threshold": -0.9702,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": "er_20"
+     }
+    ],
+    "max_hold": 72,
+    "stop_atr": 3.7,
+    "trail": false,
+    "regimes": [
+     "high_volatility",
+     "panic_selling",
+     "short_squeeze"
+    ],
+    "version": 2,
+    "parent_ids": [
+     "87251b75556c"
+    ],
+    "origin": "bayesian",
+    "kind": "rules",
+    "id": "fb910d7e7de2"
+   },
+   "math": "LONG  at close t  if  rsi_14 > rsi_3 AND z_close_50 > 0.7861  AND regime in {high_volatility, panic_selling, short_squeeze}\nSHORT at close t  if  structure < -0.9702  AND regime in {high_volatility, panic_selling, short_squeeze}\nEXIT  if  d1_er_10 crosses below er_20  OR bars_held >= 72  OR price touches stop 3.70*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "er_20",
+    "rsi_14",
+    "rsi_3",
+    "structure",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "unstable: profitable in only 3/6 time periods",
+   "results": {
+    "valid": {
+     "total_return": 0.0722,
+     "cagr": 0.203,
+     "sharpe": 0.9414,
+     "sortino": 0.3934,
+     "max_drawdown": -0.1092,
+     "calmar": 1.8589,
+     "n_trades": 10,
+     "win_rate": 0.3,
+     "profit_factor": 1.6888,
+     "avg_trade": 0.0086,
+     "skew": -2.6401,
+     "kurtosis": 114.9506,
+     "n_bars": 3304,
+     "exposure": 0.1114,
+     "turnover_per_year": 53.0266,
+     "benchmark_return": -0.1107
+    },
+    "stability": [
+     -0.3,
+     -0.72,
+     -0.47,
+     1.18,
+     2.36,
+     1.41
+    ],
+    "train_score": 0.371,
+    "symbol": "BNBUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:08+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:08+00:00",
+     "status": "rejected",
+     "reason": "unstable: profitable in only 3/6 time periods"
+    }
+   ]
+  },
+  "08a6e8c58832": {
+   "id": "08a6e8c58832",
+   "name": "GA-463cb1",
+   "family": "volatility",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "5de231817818",
+    "b36ebb126b16"
+   ],
+   "fingerprint": "824e4a0e18805259",
+   "definition": {
+    "name": "GA-463cb1",
+    "family": "volatility",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "vol_pct_500",
+      "op": "<",
+      "threshold": 0.2,
+      "ref": null
+     },
+     {
+      "feature": "pctb_20",
+      "op": "xb",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "exit_rules": [],
+    "max_hold": 12,
+    "stop_atr": 5.35,
+    "trail": false,
+    "regimes": null,
+    "version": 1,
+    "parent_ids": [
+     "5de231817818",
+     "b36ebb126b16"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "08a6e8c58832"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  vol_pct_500 < 0.2 AND pctb_20 crosses below 0\nEXIT  if  no rule  OR bars_held >= 12  OR price touches stop 5.35*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "pctb_20",
+    "vol_pct_500"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -3.18, 20 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.1621,
+     "cagr": -0.3743,
+     "sharpe": -3.1799,
+     "sortino": -1.0273,
+     "max_drawdown": -0.1628,
+     "calmar": -2.2991,
+     "n_trades": 20,
+     "win_rate": 0.3,
+     "profit_factor": 0.191,
+     "avg_trade": -0.0087,
+     "skew": -8.8289,
+     "kurtosis": 287.5456,
+     "n_bars": 3304,
+     "exposure": 0.0742,
+     "turnover_per_year": 106.0533,
+     "benchmark_return": -0.1978
+    },
+    "train_score": 1.78,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -3.18, 20 trades)"
+    }
+   ]
+  },
+  "5f18389cc1b3": {
+   "id": "5f18389cc1b3",
+   "name": "GA-89079e",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "c4bda9c8ac9b",
+    "839c46cddffa"
+   ],
+   "fingerprint": "fc8d85e63acdbff0",
+   "definition": {
+    "name": "GA-89079e",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "ret_1",
+      "op": "<",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "adx_14",
+      "op": ">",
+      "threshold": 21.933,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.725,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": "xa",
+      "threshold": 2.671,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "mom_168",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": "h4_mom_42"
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -1.79,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 1.63,
+    "trail": false,
+    "regimes": [
+     "high_volatility",
+     "panic_selling",
+     "short_squeeze"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "c4bda9c8ac9b",
+     "839c46cddffa"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "5f18389cc1b3"
+   },
+   "math": "LONG  at close t  if  ret_1 < -1.24 AND adx_14 > 21.93  AND regime in {high_volatility, panic_selling, short_squeeze}\nSHORT at close t  if  don_20 crosses below 0.725 AND z_close_50 crosses above 2.671  AND regime in {high_volatility, panic_selling, short_squeeze}\nEXIT  if  mom_168 < h4_mom_42 OR h4_mom_42 crosses above -1.79  OR bars_held >= 168  OR price touches stop 1.63*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "don_20",
+    "h4_mom_42",
+    "mom_168",
+    "ret_1",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.26, 14 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0806,
+     "cagr": -0.1998,
+     "sharpe": -1.2609,
+     "sortino": -0.4303,
+     "max_drawdown": -0.1545,
+     "calmar": -1.2932,
+     "n_trades": 14,
+     "win_rate": 0.3571,
+     "profit_factor": 0.4649,
+     "avg_trade": -0.0058,
+     "skew": 1.278,
+     "kurtosis": 98.0914,
+     "n_bars": 3304,
+     "exposure": 0.0369,
+     "turnover_per_year": 74.2373,
+     "benchmark_return": -0.1978
+    },
+    "train_score": 1.157,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.26, 14 trades)"
+    }
+   ]
+  },
+  "d8c6bf234c64": {
+   "id": "d8c6bf234c64",
+   "name": "GA-ab3741",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "5f18389cc1b3"
+   ],
+   "fingerprint": "48de79d0d23e92a8",
+   "definition": {
+    "name": "GA-ab3741",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "ret_1",
+      "op": "<",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "adx_14",
+      "op": ">",
+      "threshold": 21.933,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.725,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": "xa",
+      "threshold": 2.671,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "mom_168",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": "h4_mom_42"
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -1.79,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -2.927,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 1.63,
+    "trail": false,
+    "regimes": [
+     "high_volatility",
+     "panic_selling",
+     "short_squeeze"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "5f18389cc1b3"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "d8c6bf234c64"
+   },
+   "math": "LONG  at close t  if  ret_1 < -1.24 AND adx_14 > 21.93  AND regime in {high_volatility, panic_selling, short_squeeze}\nSHORT at close t  if  don_20 crosses below 0.725 AND z_close_50 crosses above 2.671  AND regime in {high_volatility, panic_selling, short_squeeze}\nEXIT  if  mom_168 < h4_mom_42 OR h4_mom_42 crosses above -1.79 OR h4_mom_42 crosses above -2.927  OR bars_held >= 168  OR price touches stop 1.63*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "don_20",
+    "h4_mom_42",
+    "mom_168",
+    "ret_1",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.26, 14 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0806,
+     "cagr": -0.1998,
+     "sharpe": -1.2609,
+     "sortino": -0.4303,
+     "max_drawdown": -0.1545,
+     "calmar": -1.2932,
+     "n_trades": 14,
+     "win_rate": 0.3571,
+     "profit_factor": 0.4649,
+     "avg_trade": -0.0058,
+     "skew": 1.278,
+     "kurtosis": 98.0914,
+     "n_bars": 3304,
+     "exposure": 0.0369,
+     "turnover_per_year": 74.2373,
+     "benchmark_return": -0.1978
+    },
+    "train_score": 1.077,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.26, 14 trades)"
+    }
+   ]
+  },
+  "642ead8457cb": {
+   "id": "642ead8457cb",
+   "name": "GA-0200ff",
+   "family": "momentum",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "5f18389cc1b3",
+    "d7ea9140b746"
+   ],
+   "fingerprint": "ed08f50290c06994",
+   "definition": {
+    "name": "GA-0200ff",
+    "family": "momentum",
+    "long_entry": [
+     {
+      "feature": "ret_1",
+      "op": "<",
+      "threshold": -1.24,
+      "ref": null
+     },
+     {
+      "feature": "adx_14",
+      "op": ">",
+      "threshold": 21.933,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.275,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "d1_mom_20"
+     },
+     {
+      "feature": "adx_14",
+      "op": "<",
+      "threshold": 46.339,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "mom_168",
+      "op": "<",
+      "threshold": 0.0,
+      "ref": "h4_mom_42"
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": -1.79,
+      "ref": null
+     }
+    ],
+    "max_hold": 54,
+    "stop_atr": 1.63,
+    "trail": false,
+    "regimes": [
+     "high_volatility",
+     "panic_selling",
+     "short_squeeze"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "5f18389cc1b3",
+     "d7ea9140b746"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "642ead8457cb"
+   },
+   "math": "LONG  at close t  if  ret_1 < -1.24 AND adx_14 > 21.93  AND regime in {high_volatility, panic_selling, short_squeeze}\nSHORT at close t  if  vol_ratio > 1.275 AND h4_mom_42 crosses above d1_mom_20 AND adx_14 < 46.34  AND regime in {high_volatility, panic_selling, short_squeeze}\nEXIT  if  mom_168 < h4_mom_42 OR h4_mom_42 crosses above -1.79  OR bars_held >= 54  OR price touches stop 1.63*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "d1_mom_20",
+    "h4_mom_42",
+    "mom_168",
+    "ret_1",
+    "vol_ratio"
+   ],
+   "status": "rejected",
+   "status_reason": "validation failed (Sharpe -1.26, 14 trades)",
+   "results": {
+    "valid": {
+     "total_return": -0.0806,
+     "cagr": -0.1998,
+     "sharpe": -1.2609,
+     "sortino": -0.4303,
+     "max_drawdown": -0.1545,
+     "calmar": -1.2932,
+     "n_trades": 14,
+     "win_rate": 0.3571,
+     "profit_factor": 0.4649,
+     "avg_trade": -0.0058,
+     "skew": 1.278,
+     "kurtosis": 98.0914,
+     "n_bars": 3304,
+     "exposure": 0.0369,
+     "turnover_per_year": 74.2373,
+     "benchmark_return": -0.1978
+    },
+    "train_score": 1.035,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "validation failed (Sharpe -1.26, 14 trades)"
+    }
+   ]
+  },
+  "14d26308d7da": {
+   "id": "14d26308d7da",
+   "name": "GA-1e06d5",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "e32665063f0b"
+   ],
+   "fingerprint": "9a54243774d6f918",
+   "definition": {
+    "name": "GA-1e06d5",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 1.118,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.412,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.275,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "d1_mom_20"
+     },
+     {
+      "feature": "adx_14",
+      "op": "<",
+      "threshold": 46.339,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "don_20",
+      "op": "xa",
+      "threshold": 0.556,
+      "ref": null
+     }
+    ],
+    "max_hold": 72,
+    "stop_atr": 2.98,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "e32665063f0b"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "14d26308d7da"
+   },
+   "math": "LONG  at close t  if  z_close_50 > 1.118 AND z_close_50 > 2.412  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  vol_ratio > 1.275 AND h4_mom_42 crosses above d1_mom_20 AND adx_14 < 46.34  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  don_20 crosses below 0.5 OR don_20 crosses above 0.556  OR bars_held >= 72  OR price touches stop 2.98*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "d1_mom_20",
+    "don_20",
+    "h4_mom_42",
+    "vol_ratio",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "fragile: nearby parameters give Sharpe -0.47 vs 0.01 (knife-edge fit)",
+   "results": {
+    "valid": {
+     "total_return": -0.0049,
+     "cagr": -0.0131,
+     "sharpe": 0.0115,
+     "sortino": 0.0044,
+     "max_drawdown": -0.1173,
+     "calmar": -0.1114,
+     "n_trades": 17,
+     "win_rate": 0.3529,
+     "profit_factor": 0.9914,
+     "avg_trade": -0.0001,
+     "skew": -0.0546,
+     "kurtosis": 90.5159,
+     "n_bars": 3304,
+     "exposure": 0.0696,
+     "turnover_per_year": 90.1453,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     3.51,
+     -0.01,
+     0.93,
+     0.67,
+     1.31,
+     -0.31
+    ],
+    "neighbour_sharpe_median": -0.468,
+    "train_score": 1.033,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "fragile: nearby parameters give Sharpe -0.47 vs 0.01 (knife-edge fit)"
+    }
+   ]
+  },
+  "a6743f9edfc5": {
+   "id": "a6743f9edfc5",
+   "name": "GA-5ef59e",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "14d26308d7da"
+   ],
+   "fingerprint": "78487c3b3354e91f",
+   "definition": {
+    "name": "GA-5ef59e",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 1.118,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.412,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.275,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "d1_mom_20"
+     },
+     {
+      "feature": "adx_14",
+      "op": "<",
+      "threshold": 46.339,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.493,
+      "ref": null
+     },
+     {
+      "feature": "don_20",
+      "op": "xa",
+      "threshold": 0.556,
+      "ref": null
+     }
+    ],
+    "max_hold": 72,
+    "stop_atr": 2.98,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "14d26308d7da"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "a6743f9edfc5"
+   },
+   "math": "LONG  at close t  if  z_close_50 > 1.118 AND z_close_50 > 2.412  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  vol_ratio > 1.275 AND h4_mom_42 crosses above d1_mom_20 AND adx_14 < 46.34  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  don_20 crosses below 0.493 OR don_20 crosses above 0.556  OR bars_held >= 72  OR price touches stop 2.98*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "d1_mom_20",
+    "don_20",
+    "h4_mom_42",
+    "vol_ratio",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "fragile: nearby parameters give Sharpe -0.58 vs 0.01 (knife-edge fit)",
+   "results": {
+    "valid": {
+     "total_return": -0.0049,
+     "cagr": -0.0131,
+     "sharpe": 0.0115,
+     "sortino": 0.0044,
+     "max_drawdown": -0.1173,
+     "calmar": -0.1114,
+     "n_trades": 17,
+     "win_rate": 0.3529,
+     "profit_factor": 0.9914,
+     "avg_trade": -0.0001,
+     "skew": -0.0546,
+     "kurtosis": 90.5159,
+     "n_bars": 3304,
+     "exposure": 0.0696,
+     "turnover_per_year": 90.1453,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     3.51,
+     -0.01,
+     0.93,
+     0.67,
+     1.31,
+     -0.31
+    ],
+    "neighbour_sharpe_median": -0.579,
+    "train_score": 1.033,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:14+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:14+00:00",
+     "status": "rejected",
+     "reason": "fragile: nearby parameters give Sharpe -0.58 vs 0.01 (knife-edge fit)"
+    }
+   ]
+  },
+  "f02462c88a42": {
+   "id": "f02462c88a42",
+   "name": "GA-b2809f",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "dcb5ea69810f"
+   ],
+   "fingerprint": "4e2b3b378a0bf5f3",
+   "definition": {
+    "name": "GA-b2809f",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 49.866,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xa",
+      "threshold": 0.061,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 4.08,
+    "trail": true,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "dcb5ea69810f"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "f02462c88a42"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  rsi_14 crosses above 49.87  AND regime in {sideways, low_volatility}\nEXIT  if  d1_er_10 crosses above 0.061  OR bars_held >= 168  OR price touches trailing stop 4.08*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "edge disappears when trading costs double",
+   "results": {
+    "valid": {
+     "total_return": -0.0178,
+     "cagr": -0.0466,
+     "sharpe": 0.0213,
+     "sortino": 0.0192,
+     "max_drawdown": -0.1781,
+     "calmar": -0.2615,
+     "n_trades": 37,
+     "win_rate": 0.3514,
+     "profit_factor": 1.0136,
+     "avg_trade": 0.0002,
+     "skew": -0.2774,
+     "kurtosis": 20.6733,
+     "n_bars": 3304,
+     "exposure": 0.4543,
+     "turnover_per_year": 193.5472,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     0.89,
+     1.63,
+     -1.57,
+     2.65,
+     0.59,
+     0.85
+    ],
+    "neighbour_sharpe_median": 0.199,
+    "valid_sharpe_2x_costs": -0.963,
+    "train_score": 1.014,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:15+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:15+00:00",
+     "status": "rejected",
+     "reason": "edge disappears when trading costs double"
+    }
+   ]
+  },
+  "d7ea9140b746": {
+   "id": "d7ea9140b746",
+   "name": "GA-824445",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "78179482609c"
+   ],
+   "fingerprint": "1f986261825ba47a",
+   "definition": {
+    "name": "GA-824445",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 1.118,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.412,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.275,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "d1_mom_20"
+     },
+     {
+      "feature": "adx_14",
+      "op": "<",
+      "threshold": 46.339,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "don_20",
+      "op": "xa",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "vol_ratio",
+      "op": "xb",
+      "threshold": 2.778,
+      "ref": null
+     }
+    ],
+    "max_hold": 54,
+    "stop_atr": 2.98,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "78179482609c"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "d7ea9140b746"
+   },
+   "math": "LONG  at close t  if  z_close_50 > 1.118 AND z_close_50 > 2.412  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  vol_ratio > 1.275 AND h4_mom_42 crosses above d1_mom_20 AND adx_14 < 46.34  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  don_20 crosses below 0.5 OR don_20 crosses above 0.5 OR vol_ratio crosses below 2.778  OR bars_held >= 54  OR price touches stop 2.98*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "d1_mom_20",
+    "don_20",
+    "h4_mom_42",
+    "vol_ratio",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "fragile: nearby parameters give Sharpe -0.68 vs 0.16 (knife-edge fit)",
+   "results": {
+    "valid": {
+     "total_return": 0.0049,
+     "cagr": 0.0131,
+     "sharpe": 0.1618,
+     "sortino": 0.0632,
+     "max_drawdown": -0.1183,
+     "calmar": 0.1106,
+     "n_trades": 17,
+     "win_rate": 0.3529,
+     "profit_factor": 1.0635,
+     "avg_trade": 0.0005,
+     "skew": -0.063,
+     "kurtosis": 87.2795,
+     "n_bars": 3304,
+     "exposure": 0.0726,
+     "turnover_per_year": 90.1453,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     3.19,
+     0.62,
+     1.23,
+     0.54,
+     1.1,
+     0.01
+    ],
+    "neighbour_sharpe_median": -0.676,
+    "train_score": 1.012,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:15+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:15+00:00",
+     "status": "rejected",
+     "reason": "fragile: nearby parameters give Sharpe -0.68 vs 0.16 (knife-edge fit)"
+    }
+   ]
+  },
+  "e32665063f0b": {
+   "id": "e32665063f0b",
+   "name": "GA-a9e34f",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "1e28eed236d2",
+    "7008f166b39a"
+   ],
+   "fingerprint": "fffee923e2e2b0aa",
+   "definition": {
+    "name": "GA-a9e34f",
+    "family": "mean_reversion",
+    "long_entry": [
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 1.118,
+      "ref": null
+     },
+     {
+      "feature": "z_close_50",
+      "op": ">",
+      "threshold": 2.412,
+      "ref": null
+     }
+    ],
+    "short_entry": [
+     {
+      "feature": "vol_ratio",
+      "op": ">",
+      "threshold": 1.275,
+      "ref": null
+     },
+     {
+      "feature": "h4_mom_42",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": "d1_mom_20"
+     },
+     {
+      "feature": "adx_14",
+      "op": "<",
+      "threshold": 46.339,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "don_20",
+      "op": "xb",
+      "threshold": 0.5,
+      "ref": null
+     },
+     {
+      "feature": "don_20",
+      "op": "xa",
+      "threshold": 0.5,
+      "ref": null
+     }
+    ],
+    "max_hold": 72,
+    "stop_atr": 2.98,
+    "trail": false,
+    "regimes": [
+     "strong_trend_up",
+     "strong_trend_down",
+     "weak_trend"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "1e28eed236d2",
+     "7008f166b39a"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "e32665063f0b"
+   },
+   "math": "LONG  at close t  if  z_close_50 > 1.118 AND z_close_50 > 2.412  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nSHORT at close t  if  vol_ratio > 1.275 AND h4_mom_42 crosses above d1_mom_20 AND adx_14 < 46.34  AND regime in {strong_trend_up, strong_trend_down, weak_trend}\nEXIT  if  don_20 crosses below 0.5 OR don_20 crosses above 0.5  OR bars_held >= 72  OR price touches stop 2.98*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "adx_14",
+    "d1_mom_20",
+    "don_20",
+    "h4_mom_42",
+    "vol_ratio",
+    "z_close_50"
+   ],
+   "status": "rejected",
+   "status_reason": "fragile: nearby parameters give Sharpe -0.39 vs 0.16 (knife-edge fit)",
+   "results": {
+    "valid": {
+     "total_return": 0.0049,
+     "cagr": 0.0131,
+     "sharpe": 0.1618,
+     "sortino": 0.0632,
+     "max_drawdown": -0.1183,
+     "calmar": 0.1106,
+     "n_trades": 17,
+     "win_rate": 0.3529,
+     "profit_factor": 1.0635,
+     "avg_trade": 0.0005,
+     "skew": -0.063,
+     "kurtosis": 87.2795,
+     "n_bars": 3304,
+     "exposure": 0.0726,
+     "turnover_per_year": 90.1453,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     3.12,
+     0.62,
+     0.94,
+     0.54,
+     1.1,
+     0.01
+    ],
+    "neighbour_sharpe_median": -0.387,
+    "train_score": 0.997,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:15+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:15+00:00",
+     "status": "rejected",
+     "reason": "fragile: nearby parameters give Sharpe -0.39 vs 0.16 (knife-edge fit)"
+    }
+   ]
+  },
+  "6e2fb63b8826": {
+   "id": "6e2fb63b8826",
+   "name": "GA-b6b909",
+   "family": "mean_reversion",
+   "version": 1,
+   "origin": "genetic",
+   "parents": [
+    "35f649e3e8f0"
+   ],
+   "fingerprint": "ac1c60179604e578",
+   "definition": {
+    "name": "GA-b6b909",
+    "family": "mean_reversion",
+    "long_entry": [],
+    "short_entry": [
+     {
+      "feature": "rsi_14",
+      "op": "xa",
+      "threshold": 53.026,
+      "ref": null
+     }
+    ],
+    "exit_rules": [
+     {
+      "feature": "d1_er_10",
+      "op": "xa",
+      "threshold": 0.0,
+      "ref": null
+     }
+    ],
+    "max_hold": 168,
+    "stop_atr": 4.08,
+    "trail": false,
+    "regimes": [
+     "sideways",
+     "low_volatility"
+    ],
+    "version": 1,
+    "parent_ids": [
+     "35f649e3e8f0"
+    ],
+    "origin": "genetic",
+    "kind": "rules",
+    "id": "6e2fb63b8826"
+   },
+   "math": "LONG  at close t  if  never\nSHORT at close t  if  rsi_14 crosses above 53.03  AND regime in {sideways, low_volatility}\nEXIT  if  d1_er_10 crosses above 0  OR bars_held >= 168  OR price touches stop 4.08*ATR14 (intrabar)\nposition applied from bar t+1; costs charged on every change in position",
+   "required_data": [
+    "d1_er_10",
+    "rsi_14"
+   ],
+   "status": "rejected",
+   "status_reason": "deflated Sharpe 0.15 < 0.95 after 73 holdout tests (could be luck)",
+   "results": {
+    "valid": {
+     "total_return": 0.0767,
+     "cagr": 0.2164,
+     "sharpe": 0.7442,
+     "sortino": 0.7734,
+     "max_drawdown": -0.167,
+     "calmar": 1.2956,
+     "n_trades": 21,
+     "win_rate": 0.3333,
+     "profit_factor": 1.2748,
+     "avg_trade": 0.0053,
+     "skew": -0.0439,
+     "kurtosis": 14.2478,
+     "n_bars": 3304,
+     "exposure": 0.5748,
+     "turnover_per_year": 108.7046,
+     "benchmark_return": -0.1978
+    },
+    "stability": [
+     -0.1,
+     1.52,
+     0.7,
+     1.95,
+     0.94,
+     2.0
+    ],
+    "neighbour_sharpe_median": 0.59,
+    "valid_sharpe_2x_costs": 0.205,
+    "holdout": {
+     "total_return": 0.4056,
+     "cagr": 1.4664,
+     "sharpe": 2.219,
+     "sortino": 2.2417,
+     "max_drawdown": -0.1516,
+     "calmar": 9.6706,
+     "n_trades": 17,
+     "win_rate": 0.5294,
+     "profit_factor": 2.6855,
+     "avg_trade": 0.0221,
+     "skew": -0.017,
+     "kurtosis": 22.8181,
+     "n_bars": 3304,
+     "exposure": 0.5829,
+     "turnover_per_year": 90.1453,
+     "benchmark_return": -0.2799
+    },
+    "benchmark_holdout_sharpe": -0.876,
+    "dsr": 0.1462,
+    "n_trials_accounted": 73,
+    "search_trials_total": 63770,
+    "train_score": 0.94,
+    "symbol": "XRPUSDT",
+    "data_source": "market"
+   },
+   "updated": "2026-12-18T19:43:15+00:00",
+   "history": [
+    {
+     "ts": "2026-12-18T19:43:15+00:00",
+     "status": "rejected",
+     "reason": "deflated Sharpe 0.15 < 0.95 after 73 holdout tests (could be luck)"
+    }
+   ]
   }
  },
- "trial_count": 60358,
+ "trial_count": 63771,
  "fingerprints": [
   "69b2a2bda86f6fa8",
   "b92b054ff967a5b5",
@@ -102495,7 +107684,56 @@
   "c221b53c1d948c60",
   "d67ded66bc9d0e5a",
   "dc7792062d85f12f",
-  "d6278f7354696e67"
+  "d6278f7354696e67",
+  "17dfbf1bcdb3c26c",
+  "33269dd65adf2fdd",
+  "8f22146ccc742143",
+  "73fec7ab8c3a0bcc",
+  "f82654ce1abd8191",
+  "e03bfd811bd21333",
+  "f507bda61947db3e",
+  "ca21cfe5e73080a5",
+  "3fd91b3d44628a53",
+  "88a83aa3dd02c96e",
+  "860cf6fa719dcc73",
+  "311511d326ec41c5",
+  "b7ee71d3fccfd797",
+  "d878fd961cc1af00",
+  "3c33ed3ca0d4d45a",
+  "c846cd4c854f6dee",
+  "f6ceae6ff41dd9fe",
+  "3e87acb3cf3b5cdf",
+  "53b8dc464d901fb4",
+  "a87ab57da4541767",
+  "5e31edd6e8623396",
+  "1d100d8013175960",
+  "964cd9fe70827174",
+  "c393110abdfd2c89",
+  "8b7b27c8e9aa4039",
+  "e2f2395d0a2c6e1c",
+  "74adc9b28fb55ae2",
+  "0e1259d1a12cc935",
+  "efb8129d679a110a",
+  "d24d6c8369959e46",
+  "7b5995f776bae5d1",
+  "314b17c02598ea85",
+  "2dc8596dff16604a",
+  "885b3af33bcacaec",
+  "8a842bc1dcb54cf0",
+  "33a69eeb55248465",
+  "eb5f80078c7a6746",
+  "56d7db065d60560a",
+  "4c20f18e1fcb9318",
+  "824e4a0e18805259",
+  "fc8d85e63acdbff0",
+  "48de79d0d23e92a8",
+  "ed08f50290c06994",
+  "9a54243774d6f918",
+  "78487c3b3354e91f",
+  "4e2b3b378a0bf5f3",
+  "1f986261825ba47a",
+  "fffee923e2e2b0aa",
+  "ac1c60179604e578"
  ],
- "holdout_tests": 69
+ "holdout_tests": 73
 }
