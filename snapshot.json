@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-28T06:06:00+00:00",
- "cycle_started": "2026-12-28T06:05:43+00:00",
- "cycle": 93,
+ "generated": "2026-12-28T16:26:26+00:00",
+ "cycle_started": "2026-12-28T16:26:04+00:00",
+ "cycle": 94,
  "data_source": "market",
  "level": 3,
  "level_ar": "تداول وهمي (Paper)",
@@ -760,53 +760,61 @@
    {
     "ts": "2026-12-28T06:06:00+00:00",
     "equity": 10000.0
+   },
+   {
+    "ts": "2026-12-28T16:26:21+00:00",
+    "equity": 10000.0
+   },
+   {
+    "ts": "2026-12-28T16:26:26+00:00",
+    "equity": 10000.0
    }
   ],
   "halted": false
  },
  "markets": {
   "BTCUSDT": {
-   "price": 48414.09,
+   "price": 48553.92,
    "regime": {
-    "label": "low_volatility",
-    "label_ar": "هدوء",
-    "confidence": 0.954,
-    "cluster": 1,
-    "novelty": 0.545,
+    "label": "strong_trend_up",
+    "label_ar": "صعود قوي",
+    "confidence": 0.624,
+    "cluster": 3,
+    "novelty": 0.836,
     "evidence": {
-     "er": 0.357,
-     "adx": 26.628,
-     "mom_168": 1.114,
-     "vol_pct": 0.046,
-     "ret_1": 0.37,
-     "volume_z": -0.444,
-     "z200": 0.39
+     "er": 0.461,
+     "adx": 31.196,
+     "mom_168": 1.499,
+     "vol_pct": 0.034,
+     "ret_1": 0.121,
+     "volume_z": 0.75,
+     "z200": 0.428
     },
     "family_weights": {
-     "momentum": 0.5,
-     "breakout": 0.6,
-     "mean_reversion": 0.8,
-     "volatility": 1.0
+     "momentum": 1.0,
+     "breakout": 0.8,
+     "mean_reversion": 0.2,
+     "volatility": 0.5
     }
    },
    "direction": 0,
-   "conviction": 0.2125,
+   "conviction": 0.2306,
    "action": "لا شيء",
-   "explanation_ar": "🔎 BTCUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 21%، والاختلاف بينهم 36%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
+   "explanation_ar": "🔎 BTCUSDT: السوق دلوقتي في حالة «صعود قوي».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 23%، والاختلاف بينهم 27%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
    "opinions": [
     {
      "agent": "market_intelligence",
-     "score": 0.0,
-     "confidence": 0.694035,
+     "score": 0.5,
+     "confidence": 0.36316800000000005,
      "style": "context",
      "evidence": [
-      "regime=low_volatility (conf 0.95)",
-      "novelty=0.55",
-      "cluster=1"
+      "regime=strong_trend_up (conf 0.62)",
+      "novelty=0.84",
+      "cluster=3"
      ],
      "invalidation": "regime label flips on next bars",
      "abstain": false,
-     "adjusted_confidence": 0.694035,
+     "adjusted_confidence": 0.36316800000000005,
      "challenges": []
     },
     {
@@ -824,80 +832,86 @@
     },
     {
      "agent": "technical",
-     "score": 0.10268305370889845,
-     "confidence": 0.6656879334337551,
+     "score": 0.4716654150779627,
+     "confidence": 0.7799064157227842,
      "style": "trend",
      "evidence": [
-      "momentum(168)=1.11",
-      "MACD hist/ATR=-0.47",
-      "RSI=30",
-      "ADX=27"
+      "momentum(168)=1.50",
+      "MACD hist/ATR=0.07",
+      "RSI=44",
+      "ADX=31"
      ],
      "invalidation": "momentum turns negative / ADX collapses below 15",
      "abstain": false,
-     "adjusted_confidence": 0.6656879334337551,
+     "adjusted_confidence": 0.7799064157227842,
      "challenges": []
     },
     {
      "agent": "price_action",
-     "score": 0.5169900839777949,
-     "confidence": 0.7,
+     "score": -0.1681686996836549,
+     "confidence": 0.3,
      "style": "trend",
      "evidence": [
-      "swing structure=+1.0 (HH/HL=+1, LH/LL=-1)",
-      "position in 100-bar range=0.40"
+      "swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
+      "position in 100-bar range=0.29"
      ],
      "invalidation": "break of the last confirmed swing low/high",
      "abstain": false,
-     "adjusted_confidence": 0.7,
-     "challenges": []
-    },
-    {
-     "agent": "mean_reversion",
-     "score": 0.7154420989519841,
-     "confidence": 0.6428452228416588,
-     "style": "reversion",
-     "evidence": [
-      "z-score vs 50-bar mean=-2.27",
-      "RSI(3)=22",
-      "efficiency ratio=0.36"
-     ],
-     "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
-     "abstain": false,
-     "adjusted_confidence": 0.6428452228416588,
-     "challenges": []
-    },
-    {
-     "agent": "liquidity_flow",
-     "score": -0.274663227276319,
-     "confidence": 0.6000000000000001,
-     "style": "flow",
-     "evidence": [
-      "order-book imbalance (±25bps)=-0.03",
-      "spread=0.0bps",
-      "funding=0.0100% (positive = longs crowded)",
-      "OI 24-bar change=+14.7% with price -1.9%",
-      "volume z-score=-0.44"
-     ],
-     "invalidation": "imbalance flips / funding normalises",
-     "abstain": false,
-     "adjusted_confidence": 0.51,
+     "adjusted_confidence": 0.255,
      "challenges": [
       "its camp's best argument was weaker than the other side's"
      ]
     },
     {
+     "agent": "mean_reversion",
+     "score": 0.1560711663930131,
+     "confidence": 0.2942162604567864,
+     "style": "reversion",
+     "evidence": [
+      "z-score vs 50-bar mean=-1.09",
+      "RSI(3)=68",
+      "efficiency ratio=0.46"
+     ],
+     "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
+     "abstain": false,
+     "adjusted_confidence": 0.11768650418271456,
+     "challenges": [
+      "reversion reasoning is a weaker fit for strong_trend_up (x0.4)"
+     ]
+    },
+    {
+     "agent": "liquidity_flow",
+     "score": -0.014715833829553632,
+     "confidence": 0.6000000000000001,
+     "style": "flow",
+     "evidence": [
+      "order-book imbalance (±25bps)=+0.44",
+      "spread=0.0bps",
+      "funding=0.0062% (positive = longs crowded)",
+      "OI 24-bar change=+15.1% with price -2.7%",
+      "volume z-score=0.75"
+     ],
+     "invalidation": "imbalance flips / funding normalises",
+     "abstain": false,
+     "adjusted_confidence": 0.5400000000000001,
+     "challenges": [
+      "flow reasoning is a weaker fit for strong_trend_up (x0.9)"
+     ]
+    },
+    {
      "agent": "stat_arb",
-     "score": -0.03517696243381845,
-     "confidence": 0.02693196965234783,
+     "score": -0.2185093442816481,
+     "confidence": 0.167669818500774,
      "style": "relative",
      "evidence": [
-      "pair vs BNBUSDT: corr=0.92, beta=1.14, spread z=+0.09"
+      "pair vs BNBUSDT: corr=0.92, beta=1.15, spread z=+0.55"
      ],
      "invalidation": "correlation breaks down (corr < 0.5) or spread keeps widening",
      "abstain": false,
-     "adjusted_confidence": 0.02693196965234783,
-     "challenges": []
+     "adjusted_confidence": 0.1173688729505418,
+     "challenges": [
+      "relative reasoning is a weaker fit for strong_trend_up (x0.7)"
+     ]
     },
     {
      "agent": "sentiment",
@@ -909,8 +923,10 @@
      ],
      "invalidation": "sentiment keeps getting more extreme in the same direction",
      "abstain": false,
-     "adjusted_confidence": 0.4266666666666667,
-     "challenges": []
+     "adjusted_confidence": 0.384,
+     "challenges": [
+      "flow reasoning is a weaker fit for strong_trend_up (x0.9)"
+     ]
     },
     {
      "agent": "fundamental",
@@ -933,86 +949,86 @@
     "title_ar": "استنى في BTC",
     "lines_ar": [
      "مفيش فرصة مؤكدة دلوقتي: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.",
-     "نسبة الخطر: 21% (منخفض 🟢). أهم الأسباب: اختلاف الوكلاء (60%), سجل الإشارات (50%), ضعف الإشارة (47%)"
+     "نسبة الخطر: 25% (منخفض 🟢). أهم الأسباب: سجل الإشارات (50%), غرابة الوضع (59%), اختلاف الوكلاء (44%)"
     ],
     "risk": {
-     "score": 20.8,
+     "score": 24.7,
      "level_ar": "منخفض 🟢",
      "factors": {
-      "volatility": 0.028,
-      "regime": 0.2,
-      "novelty": 0.0,
-      "disagreement": 0.599,
-      "uncertainty": 0.469,
-      "stop_distance": 0.149,
+      "volatility": 0.04,
+      "regime": 0.25,
+      "novelty": 0.59,
+      "disagreement": 0.444,
+      "uncertainty": 0.423,
+      "stop_distance": 0.164,
       "crowding": 0.0,
       "portfolio_heat": 0.0,
       "events": 0.0,
       "track_record": 0.5
      },
      "top_reasons_ar": [
-      "اختلاف الوكلاء (60%)",
       "سجل الإشارات (50%)",
-      "ضعف الإشارة (47%)"
+      "غرابة الوضع (59%)",
+      "اختلاف الوكلاء (44%)"
      ],
-     "size_multiplier": 1.003,
+     "size_multiplier": 0.947,
      "blocked": false,
      "loss_if_stopped_pct": null,
      "loss_probability": null,
      "loss_probability_basis": null,
      "extra": {
-      "stop_pct": 2.34
+      "stop_pct": 2.48
      }
     }
    },
    "transcript": [
     "ROUND 1 - independent opinions",
-    "  market_intelligence: score +0.00, conf 0.69 | regime=low_volatility (conf 0.95); novelty=0.55",
+    "  market_intelligence: score +0.50, conf 0.36 | regime=strong_trend_up (conf 0.62); novelty=0.84",
     "  quant_research: ABSTAINS - no validated strategy for this symbol yet",
-    "  technical: score +0.10, conf 0.67 | momentum(168)=1.11; MACD hist/ATR=-0.47",
-    "  price_action: score +0.52, conf 0.70 | swing structure=+1.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.40",
-    "  mean_reversion: score +0.72, conf 0.64 | z-score vs 50-bar mean=-2.27; RSI(3)=22",
-    "  liquidity_flow: score -0.27, conf 0.60 | order-book imbalance (±25bps)=-0.03; spread=0.0bps",
-    "  stat_arb: score -0.04, conf 0.03 | pair vs BNBUSDT: corr=0.92, beta=1.14, spread z=+0.09",
+    "  technical: score +0.47, conf 0.78 | momentum(168)=1.50; MACD hist/ATR=0.07",
+    "  price_action: score -0.17, conf 0.30 | swing structure=+0.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.29",
+    "  mean_reversion: score +0.16, conf 0.29 | z-score vs 50-bar mean=-1.09; RSI(3)=68",
+    "  liquidity_flow: score -0.01, conf 0.60 | order-book imbalance (±25bps)=+0.44; spread=0.0bps",
+    "  stat_arb: score -0.22, conf 0.17 | pair vs BNBUSDT: corr=0.92, beta=1.15, spread z=+0.55",
     "  sentiment: score +0.57, conf 0.43 | Fear & Greed = 13 (extreme fear), 7-day change -1",
     "  fundamental: ABSTAINS - no macro calendar / fundamental feed configured",
     "ROUND 2 - cross-examination",
-    "  strongest bull (mean_reversion): z-score vs 50-bar mean=-2.27",
-    "  strongest bear (liquidity_flow): order-book imbalance (±25bps)=-0.03",
-    "ROUND 3 - synthesis: edge +0.331, disagreement 0.36, conviction 0.212",
+    "  strongest bull (technical): momentum(168)=1.50",
+    "  strongest bear (price_action): swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
+    "ROUND 3 - synthesis: edge +0.314, disagreement 0.27, conviction 0.231",
     "DECISION: stand aside - no validated strategy has an opinion - discretionary views alone may not open trades"
    ],
    "risk": null,
    "forecast": {
     "scenarios": {
      "horizon_bars": 24,
-     "basis": "3549 past bars in regime 'low_volatility'",
+     "basis": "346 past bars in regime 'strong_trend_up'",
      "kind": "historical frequency, not a guarantee",
      "bullish": {
-      "move": 0.015011096094445444,
-      "freq": 0.29501267962806427
+      "move": 0.012565062455999199,
+      "freq": 0.28034682080924855
      },
      "neutral": {
       "range": [
-       -0.00495312286094023,
-       0.007255717328302867
+       -0.005217914242803408,
+       0.005656085490968632
       ],
-      "freq": 0.44914060298675684
+      "freq": 0.47109826589595377
      },
      "bearish": {
-      "move": -0.01345953201711354,
-      "freq": 0.25584671738517895
+      "move": -0.013728170841139087,
+      "freq": 0.24855491329479767
      },
      "unexpected_event": {
-      "down_tail": -0.05153318603842381,
-      "up_tail": 0.04650228625864139,
+      "down_tail": -0.056811040040114336,
+      "up_tail": 0.032439251285173686,
       "freq": 0.02
      }
     },
     "model": {
      "status": "uncalibrated",
      "p_up": null,
-     "oos_ece": 0.0363,
+     "oos_ece": 0.0358,
      "oos_brier": 0.2529,
      "base_brier": 0.25,
      "horizon_bars": 24,
@@ -1021,21 +1037,21 @@
    }
   },
   "ETHUSDT": {
-   "price": 1557.19,
+   "price": 1541.23,
    "regime": {
     "label": "low_volatility",
     "label_ar": "هدوء",
-    "confidence": 0.948,
+    "confidence": 0.938,
     "cluster": 5,
-    "novelty": 0.217,
+    "novelty": 0.725,
     "evidence": {
-     "er": 0.309,
-     "adx": 24.544,
-     "mom_168": 0.552,
-     "vol_pct": 0.052,
-     "ret_1": -0.195,
-     "volume_z": -0.452,
-     "z200": 0.327
+     "er": 0.536,
+     "adx": 33.072,
+     "mom_168": 0.742,
+     "vol_pct": 0.062,
+     "ret_1": 0.238,
+     "volume_z": 0.707,
+     "z200": -0.055
     },
     "family_weights": {
      "momentum": 0.5,
@@ -1045,23 +1061,23 @@
     }
    },
    "direction": 0,
-   "conviction": 0.1562,
+   "conviction": 0.1116,
    "action": "لا شيء",
-   "explanation_ar": "🔎 ETHUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 16%، والاختلاف بينهم 35%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
+   "explanation_ar": "🔎 ETHUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 11%، والاختلاف بينهم 24%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
    "opinions": [
     {
      "agent": "market_intelligence",
      "score": 0.0,
-     "confidence": 0.845142,
+     "confidence": 0.5979749999999999,
      "style": "context",
      "evidence": [
-      "regime=low_volatility (conf 0.95)",
-      "novelty=0.22",
+      "regime=low_volatility (conf 0.94)",
+      "novelty=0.72",
       "cluster=5"
      ],
      "invalidation": "regime label flips on next bars",
      "abstain": false,
-     "adjusted_confidence": 0.845142,
+     "adjusted_confidence": 0.5979749999999999,
      "challenges": []
     },
     {
@@ -1079,60 +1095,62 @@
     },
     {
      "agent": "technical",
-     "score": -0.0007889030437106814,
-     "confidence": 0.6136110796736862,
+     "score": 0.24072561324770092,
+     "confidence": 0.8267996404247917,
      "style": "trend",
      "evidence": [
-      "momentum(168)=0.55",
-      "MACD hist/ATR=-0.37",
-      "RSI=34",
-      "ADX=25"
+      "momentum(168)=0.74",
+      "MACD hist/ATR=-0.05",
+      "RSI=38",
+      "ADX=33"
      ],
      "invalidation": "momentum turns negative / ADX collapses below 15",
      "abstain": false,
-     "adjusted_confidence": 0.6136110796736862,
+     "adjusted_confidence": 0.8267996404247917,
      "challenges": []
     },
     {
      "agent": "price_action",
-     "score": -0.12621880998080562,
+     "score": -0.2504377946694887,
      "confidence": 0.3,
      "style": "trend",
      "evidence": [
       "swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
-      "position in 100-bar range=0.34"
+      "position in 100-bar range=0.19"
      ],
      "invalidation": "break of the last confirmed swing low/high",
      "abstain": false,
-     "adjusted_confidence": 0.3,
-     "challenges": []
+     "adjusted_confidence": 0.255,
+     "challenges": [
+      "its camp's best argument was weaker than the other side's"
+     ]
     },
     {
      "agent": "mean_reversion",
-     "score": 0.6597443400829472,
-     "confidence": 0.5926895214268055,
+     "score": 0.30277270453599786,
+     "confidence": 0.3482300721531784,
      "style": "reversion",
      "evidence": [
-      "z-score vs 50-bar mean=-1.71",
-      "RSI(3)=20",
-      "efficiency ratio=0.31"
+      "z-score vs 50-bar mean=-1.50",
+      "RSI(3)=60",
+      "efficiency ratio=0.54"
      ],
      "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
      "abstain": false,
-     "adjusted_confidence": 0.5926895214268055,
+     "adjusted_confidence": 0.3482300721531784,
      "challenges": []
     },
     {
      "agent": "liquidity_flow",
-     "score": -0.02044178175457427,
+     "score": -0.08329652649351599,
      "confidence": 0.6000000000000001,
      "style": "flow",
      "evidence": [
-      "order-book imbalance (±25bps)=+0.01",
+      "order-book imbalance (±25bps)=-0.00",
       "spread=0.1bps",
       "funding=0.0100% (positive = longs crowded)",
-      "OI 24-bar change=-1.6% with price -1.6%",
-      "volume z-score=-0.45"
+      "OI 24-bar change=+1.1% with price -3.4%",
+      "volume z-score=0.71"
      ],
      "invalidation": "imbalance flips / funding normalises",
      "abstain": false,
@@ -1141,18 +1159,16 @@
     },
     {
      "agent": "stat_arb",
-     "score": -0.3516945920460456,
-     "confidence": 0.26342480677378977,
+     "score": -0.2247042746914739,
+     "confidence": 0.16828516700995494,
      "style": "relative",
      "evidence": [
-      "pair vs BNBUSDT: corr=0.90, beta=1.20, spread z=+0.88"
+      "pair vs BNBUSDT: corr=0.90, beta=1.21, spread z=+0.56"
      ],
      "invalidation": "correlation breaks down (corr < 0.5) or spread keeps widening",
      "abstain": false,
-     "adjusted_confidence": 0.22391108575772128,
-     "challenges": [
-      "its camp's best argument was weaker than the other side's"
-     ]
+     "adjusted_confidence": 0.16828516700995494,
+     "challenges": []
     },
     {
      "agent": "sentiment",
@@ -1188,87 +1204,87 @@
     "title_ar": "استنى في ETH",
     "lines_ar": [
      "مفيش فرصة مؤكدة دلوقتي: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.",
-     "نسبة الخطر: 22% (منخفض 🟢). أهم الأسباب: ضعف الإشارة (61%), اختلاف الوكلاء (58%), سجل الإشارات (50%)"
+     "نسبة الخطر: 25% (منخفض 🟢). أهم الأسباب: ضعف الإشارة (72%), سجل الإشارات (50%), اختلاف الوكلاء (39%)"
     ],
     "risk": {
-     "score": 22.2,
+     "score": 24.9,
      "level_ar": "منخفض 🟢",
      "factors": {
-      "volatility": 0.031,
+      "volatility": 0.079,
       "regime": 0.2,
-      "novelty": 0.0,
-      "disagreement": 0.576,
-      "uncertainty": 0.609,
-      "stop_distance": 0.162,
+      "novelty": 0.312,
+      "disagreement": 0.393,
+      "uncertainty": 0.721,
+      "stop_distance": 0.178,
       "crowding": 0.0,
       "portfolio_heat": 0.0,
       "events": 0.0,
       "track_record": 0.5
      },
      "top_reasons_ar": [
-      "ضعف الإشارة (61%)",
-      "اختلاف الوكلاء (58%)",
-      "سجل الإشارات (50%)"
+      "ضعف الإشارة (72%)",
+      "سجل الإشارات (50%)",
+      "اختلاف الوكلاء (39%)"
      ],
-     "size_multiplier": 0.983,
+     "size_multiplier": 0.944,
      "blocked": false,
      "loss_if_stopped_pct": null,
      "loss_probability": null,
      "loss_probability_basis": null,
      "extra": {
-      "stop_pct": 2.46
+      "stop_pct": 2.6
      }
     }
    },
    "transcript": [
     "ROUND 1 - independent opinions",
-    "  market_intelligence: score +0.00, conf 0.85 | regime=low_volatility (conf 0.95); novelty=0.22",
+    "  market_intelligence: score +0.00, conf 0.60 | regime=low_volatility (conf 0.94); novelty=0.72",
     "  quant_research: ABSTAINS - no validated strategy for this symbol yet",
-    "  technical: score -0.00, conf 0.61 | momentum(168)=0.55; MACD hist/ATR=-0.37",
-    "  price_action: score -0.13, conf 0.30 | swing structure=+0.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.34",
-    "  mean_reversion: score +0.66, conf 0.59 | z-score vs 50-bar mean=-1.71; RSI(3)=20",
-    "  liquidity_flow: score -0.02, conf 0.60 | order-book imbalance (±25bps)=+0.01; spread=0.1bps",
-    "  stat_arb: score -0.35, conf 0.26 | pair vs BNBUSDT: corr=0.90, beta=1.20, spread z=+0.88",
+    "  technical: score +0.24, conf 0.83 | momentum(168)=0.74; MACD hist/ATR=-0.05",
+    "  price_action: score -0.25, conf 0.30 | swing structure=+0.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.19",
+    "  mean_reversion: score +0.30, conf 0.35 | z-score vs 50-bar mean=-1.50; RSI(3)=60",
+    "  liquidity_flow: score -0.08, conf 0.60 | order-book imbalance (±25bps)=-0.00; spread=0.1bps",
+    "  stat_arb: score -0.22, conf 0.17 | pair vs BNBUSDT: corr=0.90, beta=1.21, spread z=+0.56",
     "  sentiment: score +0.57, conf 0.43 | Fear & Greed = 13 (extreme fear), 7-day change -1",
     "  fundamental: ABSTAINS - no macro calendar / fundamental feed configured",
     "ROUND 2 - cross-examination",
-    "  strongest bull (mean_reversion): z-score vs 50-bar mean=-1.71",
-    "  strongest bear (stat_arb): pair vs BNBUSDT: corr=0.90, beta=1.20, spread z=+0.88",
-    "ROUND 3 - synthesis: edge +0.239, disagreement 0.35, conviction 0.156",
+    "  strongest bull (sentiment): Fear & Greed = 13 (extreme fear), 7-day change -1",
+    "  strongest bear (price_action): swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
+    "ROUND 3 - synthesis: edge +0.146, disagreement 0.24, conviction 0.112",
     "DECISION: stand aside - no validated strategy has an opinion - discretionary views alone may not open trades"
    ],
    "risk": null,
    "forecast": {
     "scenarios": {
      "horizon_bars": 24,
-     "basis": "3626 past bars in regime 'low_volatility'",
+     "basis": "3629 past bars in regime 'low_volatility'",
      "kind": "historical frequency, not a guarantee",
      "bullish": {
-      "move": 0.02190770157343991,
-      "freq": 0.258411472697187
+      "move": 0.021868079174268525,
+      "freq": 0.2570956186277211
      },
      "neutral": {
       "range": [
-       -0.00464817819778196,
-       0.009732133643939989
+       -0.004772879174084044,
+       0.009557581116572515
       ],
-      "freq": 0.5284059569773856
+      "freq": 0.5274180214935243
      },
      "bearish": {
-      "move": -0.017190669152825633,
-      "freq": 0.21318257032542748
+      "move": -0.017623213982220887,
+      "freq": 0.21548635987875447
      },
      "unexpected_event": {
-      "down_tail": -0.07622620293521931,
-      "up_tail": 0.10002814044299163,
+      "down_tail": -0.07550061316698964,
+      "up_tail": 0.09997290878747263,
       "freq": 0.02
      }
     },
     "model": {
      "status": "uncalibrated",
      "p_up": null,
-     "oos_ece": 0.0422,
-     "oos_brier": 0.2547,
+     "oos_ece": 0.045,
+     "oos_brier": 0.255,
      "base_brier": 0.25,
      "horizon_bars": 24,
      "note": "model is not reliably better than a coin flip out-of-sample; no probability shown"
@@ -1276,21 +1292,21 @@
    }
   },
   "SOLUSDT": {
-   "price": 59.15,
+   "price": 58.89,
    "regime": {
     "label": "low_volatility",
     "label_ar": "هدوء",
-    "confidence": 0.964,
-    "cluster": 1,
-    "novelty": 0.139,
+    "confidence": 0.996,
+    "cluster": 5,
+    "novelty": 0.61,
     "evidence": {
-     "er": 0.259,
-     "adx": 24.904,
-     "mom_168": -0.034,
-     "vol_pct": 0.036,
-     "ret_1": -0.439,
-     "volume_z": 0.031,
-     "z200": -0.38
+     "er": 0.51,
+     "adx": 31.245,
+     "mom_168": 0.378,
+     "vol_pct": 0.004,
+     "ret_1": -0.524,
+     "volume_z": 0.21,
+     "z200": -0.54
     },
     "family_weights": {
      "momentum": 0.5,
@@ -1300,23 +1316,23 @@
     }
    },
    "direction": 0,
-   "conviction": 0.1872,
+   "conviction": 0.1331,
    "action": "لا شيء",
-   "explanation_ar": "🔎 SOLUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 19%، والاختلاف بينهم 37%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
+   "explanation_ar": "🔎 SOLUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 13%، والاختلاف بينهم 27%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
    "opinions": [
     {
      "agent": "market_intelligence",
      "score": 0.0,
-     "confidence": 0.897002,
+     "confidence": 0.6922200000000001,
      "style": "context",
      "evidence": [
-      "regime=low_volatility (conf 0.96)",
-      "novelty=0.14",
-      "cluster=1"
+      "regime=low_volatility (conf 1.00)",
+      "novelty=0.61",
+      "cluster=5"
      ],
      "invalidation": "regime label flips on next bars",
      "abstain": false,
-     "adjusted_confidence": 0.897002,
+     "adjusted_confidence": 0.6922200000000001,
      "challenges": []
     },
     {
@@ -1334,60 +1350,60 @@
     },
     {
      "agent": "technical",
-     "score": -0.24210762533551652,
-     "confidence": 0.6226051789068678,
+     "score": 0.1591090311921855,
+     "confidence": 0.7811205202216055,
      "style": "trend",
      "evidence": [
-      "momentum(168)=-0.03",
-      "MACD hist/ATR=-0.30",
-      "RSI=34",
-      "ADX=25"
+      "momentum(168)=0.38",
+      "MACD hist/ATR=0.03",
+      "RSI=40",
+      "ADX=31"
      ],
      "invalidation": "momentum turns negative / ADX collapses below 15",
      "abstain": false,
-     "adjusted_confidence": 0.6226051789068678,
+     "adjusted_confidence": 0.7811205202216055,
      "challenges": []
     },
     {
      "agent": "price_action",
-     "score": 0.2701030927835044,
-     "confidence": 0.7,
+     "score": -0.25517241379310285,
+     "confidence": 0.3,
      "style": "trend",
      "evidence": [
-      "swing structure=+1.0 (HH/HL=+1, LH/LL=-1)",
-      "position in 100-bar range=0.09"
+      "swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
+      "position in 100-bar range=0.18"
      ],
      "invalidation": "break of the last confirmed swing low/high",
      "abstain": false,
-     "adjusted_confidence": 0.7,
+     "adjusted_confidence": 0.3,
      "challenges": []
     },
     {
      "agent": "mean_reversion",
-     "score": 0.6875367594073747,
-     "confidence": 0.7410714285714284,
+     "score": 0.37584206324643543,
+     "confidence": 0.3381511690565204,
      "style": "reversion",
      "evidence": [
-      "z-score vs 50-bar mean=-2.14",
-      "RSI(3)=23",
-      "efficiency ratio=0.26"
+      "z-score vs 50-bar mean=-1.38",
+      "RSI(3)=48",
+      "efficiency ratio=0.51"
      ],
      "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
      "abstain": false,
-     "adjusted_confidence": 0.7410714285714284,
+     "adjusted_confidence": 0.3381511690565204,
      "challenges": []
     },
     {
      "agent": "liquidity_flow",
-     "score": -0.27400979325115754,
+     "score": -0.2683908120262657,
      "confidence": 0.6000000000000001,
      "style": "flow",
      "evidence": [
-      "order-book imbalance (±25bps)=-0.24",
+      "order-book imbalance (±25bps)=-0.23",
       "spread=1.7bps",
       "funding=0.0100% (positive = longs crowded)",
-      "OI 24-bar change=+4.6% with price -1.6%",
-      "volume z-score=0.03"
+      "OI 24-bar change=+4.6% with price -2.9%",
+      "volume z-score=0.21"
      ],
      "invalidation": "imbalance flips / funding normalises",
      "abstain": false,
@@ -1398,15 +1414,15 @@
     },
     {
      "agent": "stat_arb",
-     "score": 0.49266895699318053,
-     "confidence": 0.35399490738479256,
+     "score": 0.4641107130393995,
+     "confidence": 0.3362226187124002,
      "style": "relative",
      "evidence": [
-      "pair vs ETHUSDT: corr=0.86, beta=0.83, spread z=-1.23"
+      "pair vs BTCUSDT: corr=0.87, beta=0.91, spread z=-1.16"
      ],
      "invalidation": "correlation breaks down (corr < 0.5) or spread keeps widening",
      "abstain": false,
-     "adjusted_confidence": 0.35399490738479256,
+     "adjusted_confidence": 0.3362226187124002,
      "challenges": []
     },
     {
@@ -1443,86 +1459,86 @@
     "title_ar": "استنى في SOL",
     "lines_ar": [
      "مفيش فرصة مؤكدة دلوقتي: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.",
-     "نسبة الخطر: 22% (منخفض 🟢). أهم الأسباب: اختلاف الوكلاء (61%), ضعف الإشارة (53%), سجل الإشارات (50%)"
+     "نسبة الخطر: 21% (منخفض 🟢). أهم الأسباب: ضعف الإشارة (67%), سجل الإشارات (50%), اختلاف الوكلاء (45%)"
     ],
     "risk": {
-     "score": 22.1,
+     "score": 21.4,
      "level_ar": "منخفض 🟢",
      "factors": {
-      "volatility": 0.043,
+      "volatility": 0.002,
       "regime": 0.2,
-      "novelty": 0.0,
-      "disagreement": 0.61,
-      "uncertainty": 0.532,
-      "stop_distance": 0.175,
+      "novelty": 0.025,
+      "disagreement": 0.447,
+      "uncertainty": 0.667,
+      "stop_distance": 0.178,
       "crowding": 0.0,
       "portfolio_heat": 0.0,
       "events": 0.0,
       "track_record": 0.5
      },
      "top_reasons_ar": [
-      "اختلاف الوكلاء (61%)",
-      "ضعف الإشارة (53%)",
-      "سجل الإشارات (50%)"
+      "ضعف الإشارة (67%)",
+      "سجل الإشارات (50%)",
+      "اختلاف الوكلاء (45%)"
      ],
-     "size_multiplier": 0.984,
+     "size_multiplier": 0.994,
      "blocked": false,
      "loss_if_stopped_pct": null,
      "loss_probability": null,
      "loss_probability_basis": null,
      "extra": {
-      "stop_pct": 2.58
+      "stop_pct": 2.6
      }
     }
    },
    "transcript": [
     "ROUND 1 - independent opinions",
-    "  market_intelligence: score +0.00, conf 0.90 | regime=low_volatility (conf 0.96); novelty=0.14",
+    "  market_intelligence: score +0.00, conf 0.69 | regime=low_volatility (conf 1.00); novelty=0.61",
     "  quant_research: ABSTAINS - no validated strategy for this symbol yet",
-    "  technical: score -0.24, conf 0.62 | momentum(168)=-0.03; MACD hist/ATR=-0.30",
-    "  price_action: score +0.27, conf 0.70 | swing structure=+1.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.09",
-    "  mean_reversion: score +0.69, conf 0.74 | z-score vs 50-bar mean=-2.14; RSI(3)=23",
-    "  liquidity_flow: score -0.27, conf 0.60 | order-book imbalance (±25bps)=-0.24; spread=1.7bps",
-    "  stat_arb: score +0.49, conf 0.35 | pair vs ETHUSDT: corr=0.86, beta=0.83, spread z=-1.23",
+    "  technical: score +0.16, conf 0.78 | momentum(168)=0.38; MACD hist/ATR=0.03",
+    "  price_action: score -0.26, conf 0.30 | swing structure=+0.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.18",
+    "  mean_reversion: score +0.38, conf 0.34 | z-score vs 50-bar mean=-1.38; RSI(3)=48",
+    "  liquidity_flow: score -0.27, conf 0.60 | order-book imbalance (±25bps)=-0.23; spread=1.7bps",
+    "  stat_arb: score +0.46, conf 0.34 | pair vs BTCUSDT: corr=0.87, beta=0.91, spread z=-1.16",
     "  sentiment: score +0.57, conf 0.43 | Fear & Greed = 13 (extreme fear), 7-day change -1",
     "  fundamental: ABSTAINS - no macro calendar / fundamental feed configured",
     "ROUND 2 - cross-examination",
-    "  strongest bull (mean_reversion): z-score vs 50-bar mean=-2.14",
-    "  strongest bear (liquidity_flow): order-book imbalance (±25bps)=-0.24",
-    "ROUND 3 - synthesis: edge +0.295, disagreement 0.37, conviction 0.187",
+    "  strongest bull (sentiment): Fear & Greed = 13 (extreme fear), 7-day change -1",
+    "  strongest bear (liquidity_flow): order-book imbalance (±25bps)=-0.23",
+    "ROUND 3 - synthesis: edge +0.182, disagreement 0.27, conviction 0.133",
     "DECISION: stand aside - no validated strategy has an opinion - discretionary views alone may not open trades"
    ],
    "risk": null,
    "forecast": {
     "scenarios": {
      "horizon_bars": 24,
-     "basis": "3863 past bars in regime 'low_volatility'",
+     "basis": "3859 past bars in regime 'low_volatility'",
      "kind": "historical frequency, not a guarantee",
      "bullish": {
-      "move": 0.022849759440341625,
-      "freq": 0.26223142635257574
+      "move": 0.02269621922812757,
+      "freq": 0.2601710287639285
      },
      "neutral": {
       "range": [
-       -0.011591501468187977,
-       0.009930354891461704
+       -0.011793555368783515,
+       0.0098115951561393
       ],
-      "freq": 0.45016826300802487
+      "freq": 0.44959834153925887
      },
      "bearish": {
-      "move": -0.025937672423175837,
-      "freq": 0.28760031063939945
+      "move": -0.026077530240203938,
+      "freq": 0.2902306296968126
      },
      "unexpected_event": {
-      "down_tail": -0.08537538216345247,
-      "up_tail": 0.08914652733234053,
+      "down_tail": -0.08406402898534994,
+      "up_tail": 0.08917045475269096,
       "freq": 0.02
      }
     },
     "model": {
      "status": "uncalibrated",
      "p_up": null,
-     "oos_ece": 0.0475,
+     "oos_ece": 0.0479,
      "oos_brier": 0.2532,
      "base_brier": 0.2499,
      "horizon_bars": 24,
@@ -1531,47 +1547,47 @@
    }
   },
   "BNBUSDT": {
-   "price": 459.3,
+   "price": 457.6,
    "regime": {
-    "label": "low_volatility",
-    "label_ar": "هدوء",
-    "confidence": 0.962,
-    "cluster": 1,
-    "novelty": 0.547,
+    "label": "strong_trend_up",
+    "label_ar": "صعود قوي",
+    "confidence": 0.735,
+    "cluster": 4,
+    "novelty": 0.766,
     "evidence": {
-     "er": 0.441,
-     "adx": 27.73,
-     "mom_168": 0.876,
-     "vol_pct": 0.038,
-     "ret_1": 0.0,
-     "volume_z": -0.061,
-     "z200": 0.253
+     "er": 0.516,
+     "adx": 36.773,
+     "mom_168": 1.012,
+     "vol_pct": 0.026,
+     "ret_1": -0.151,
+     "volume_z": 0.149,
+     "z200": 0.063
     },
     "family_weights": {
-     "momentum": 0.5,
-     "breakout": 0.6,
-     "mean_reversion": 0.8,
-     "volatility": 1.0
+     "momentum": 1.0,
+     "breakout": 0.8,
+     "mean_reversion": 0.2,
+     "volatility": 0.5
     }
    },
    "direction": 0,
-   "conviction": 0.208,
+   "conviction": 0.2465,
    "action": "لا شيء",
-   "explanation_ar": "🔎 BNBUSDT: السوق دلوقتي في حالة «هدوء».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 21%، والاختلاف بينهم 38%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
+   "explanation_ar": "🔎 BNBUSDT: السوق دلوقتي في حالة «صعود قوي».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 25%، والاختلاف بينهم 25%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
    "opinions": [
     {
      "agent": "market_intelligence",
-     "score": 0.0,
-     "confidence": 0.6988929999999999,
+     "score": 0.5,
+     "confidence": 0.453495,
      "style": "context",
      "evidence": [
-      "regime=low_volatility (conf 0.96)",
-      "novelty=0.55",
-      "cluster=1"
+      "regime=strong_trend_up (conf 0.73)",
+      "novelty=0.77",
+      "cluster=4"
      ],
      "invalidation": "regime label flips on next bars",
      "abstain": false,
-     "adjusted_confidence": 0.6988929999999999,
+     "adjusted_confidence": 0.453495,
      "challenges": []
     },
     {
@@ -1589,79 +1605,85 @@
     },
     {
      "agent": "technical",
-     "score": 0.06030611451734488,
-     "confidence": 0.6932474253493895,
+     "score": 0.36163111241149404,
+     "confidence": 0.9193231767234131,
      "style": "trend",
      "evidence": [
-      "momentum(168)=0.88",
-      "MACD hist/ATR=-0.41",
-      "RSI=28",
-      "ADX=28"
+      "momentum(168)=1.01",
+      "MACD hist/ATR=0.04",
+      "RSI=39",
+      "ADX=37"
      ],
      "invalidation": "momentum turns negative / ADX collapses below 15",
      "abstain": false,
-     "adjusted_confidence": 0.6932474253493895,
+     "adjusted_confidence": 0.9193231767234131,
      "challenges": []
     },
     {
      "agent": "price_action",
-     "score": 0.4433333333333337,
-     "confidence": 0.7,
+     "score": -0.20327868852459,
+     "confidence": 0.3,
      "style": "trend",
      "evidence": [
-      "swing structure=+1.0 (HH/HL=+1, LH/LL=-1)",
-      "position in 100-bar range=0.30"
+      "swing structure=+0.0 (HH/HL=+1, LH/LL=-1)",
+      "position in 100-bar range=0.25"
      ],
      "invalidation": "break of the last confirmed swing low/high",
      "abstain": false,
-     "adjusted_confidence": 0.7,
+     "adjusted_confidence": 0.3,
      "challenges": []
     },
     {
      "agent": "mean_reversion",
-     "score": 0.7941414499307349,
-     "confidence": 0.5589519650655044,
+     "score": 0.29836993875678197,
+     "confidence": 0.33884415498894105,
      "style": "reversion",
      "evidence": [
-      "z-score vs 50-bar mean=-2.31",
-      "RSI(3)=12",
-      "efficiency ratio=0.44"
+      "z-score vs 50-bar mean=-1.40",
+      "RSI(3)=58",
+      "efficiency ratio=0.52"
      ],
      "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
      "abstain": false,
-     "adjusted_confidence": 0.5589519650655044,
-     "challenges": []
+     "adjusted_confidence": 0.13553766199557643,
+     "challenges": [
+      "reversion reasoning is a weaker fit for strong_trend_up (x0.4)"
+     ]
     },
     {
      "agent": "liquidity_flow",
-     "score": -0.2075753923305904,
-     "confidence": 0.5,
+     "score": -0.1307269153925858,
+     "confidence": 0.6000000000000001,
      "style": "flow",
      "evidence": [
-      "order-book imbalance (±25bps)=-0.09",
+      "order-book imbalance (±25bps)=+0.14",
       "spread=2.2bps",
-      "OI 24-bar change=+8.1% with price -2.2%",
-      "volume z-score=-0.06"
+      "funding=0.0100% (positive = longs crowded)",
+      "OI 24-bar change=+7.0% with price -2.7%",
+      "volume z-score=0.15"
      ],
      "invalidation": "imbalance flips / funding normalises",
      "abstain": false,
-     "adjusted_confidence": 0.425,
+     "adjusted_confidence": 0.45900000000000013,
      "challenges": [
+      "flow reasoning is a weaker fit for strong_trend_up (x0.9)",
       "its camp's best argument was weaker than the other side's"
      ]
     },
     {
      "agent": "stat_arb",
-     "score": -0.09679026109609914,
-     "confidence": 0.07410396447354656,
+     "score": 0.11706669267403155,
+     "confidence": 0.08982934426749502,
      "style": "relative",
      "evidence": [
-      "pair vs BTCUSDT: corr=0.92, beta=0.74, spread z=+0.24"
+      "pair vs BTCUSDT: corr=0.92, beta=0.74, spread z=-0.29"
      ],
      "invalidation": "correlation breaks down (corr < 0.5) or spread keeps widening",
      "abstain": false,
-     "adjusted_confidence": 0.07410396447354656,
-     "challenges": []
+     "adjusted_confidence": 0.0628805409872465,
+     "challenges": [
+      "relative reasoning is a weaker fit for strong_trend_up (x0.7)"
+     ]
     },
     {
      "agent": "sentiment",
@@ -1673,8 +1695,10 @@
      ],
      "invalidation": "sentiment keeps getting more extreme in the same direction",
      "abstain": false,
-     "adjusted_confidence": 0.4266666666666667,
-     "challenges": []
+     "adjusted_confidence": 0.384,
+     "challenges": [
+      "flow reasoning is a weaker fit for strong_trend_up (x0.9)"
+     ]
     },
     {
      "agent": "fundamental",
@@ -1697,135 +1721,135 @@
     "title_ar": "استنى في BNB",
     "lines_ar": [
      "مفيش فرصة مؤكدة دلوقتي: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.",
-     "نسبة الخطر: 21% (منخفض 🟢). أهم الأسباب: اختلاف الوكلاء (63%), سجل الإشارات (50%), ضعف الإشارة (48%)"
+     "نسبة الخطر: 23% (منخفض 🟢). أهم الأسباب: سجل الإشارات (50%), اختلاف الوكلاء (41%)"
     ],
     "risk": {
-     "score": 20.7,
+     "score": 22.9,
      "level_ar": "منخفض 🟢",
      "factors": {
-      "volatility": 0.029,
-      "regime": 0.2,
-      "novelty": 0.0,
-      "disagreement": 0.63,
-      "uncertainty": 0.48,
-      "stop_distance": 0.097,
+      "volatility": 0.094,
+      "regime": 0.25,
+      "novelty": 0.415,
+      "disagreement": 0.413,
+      "uncertainty": 0.384,
+      "stop_distance": 0.116,
       "crowding": 0.0,
       "portfolio_heat": 0.0,
       "events": 0.0,
       "track_record": 0.5
      },
      "top_reasons_ar": [
-      "اختلاف الوكلاء (63%)",
       "سجل الإشارات (50%)",
-      "ضعف الإشارة (48%)"
+      "اختلاف الوكلاء (41%)"
      ],
-     "size_multiplier": 1.004,
+     "size_multiplier": 0.973,
      "blocked": false,
      "loss_if_stopped_pct": null,
      "loss_probability": null,
      "loss_probability_basis": null,
      "extra": {
-      "stop_pct": 1.87
+      "stop_pct": 2.05
      }
     }
    },
    "transcript": [
     "ROUND 1 - independent opinions",
-    "  market_intelligence: score +0.00, conf 0.70 | regime=low_volatility (conf 0.96); novelty=0.55",
+    "  market_intelligence: score +0.50, conf 0.45 | regime=strong_trend_up (conf 0.73); novelty=0.77",
     "  quant_research: ABSTAINS - no validated strategy for this symbol yet",
-    "  technical: score +0.06, conf 0.69 | momentum(168)=0.88; MACD hist/ATR=-0.41",
-    "  price_action: score +0.44, conf 0.70 | swing structure=+1.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.30",
-    "  mean_reversion: score +0.79, conf 0.56 | z-score vs 50-bar mean=-2.31; RSI(3)=12",
-    "  liquidity_flow: score -0.21, conf 0.50 | order-book imbalance (±25bps)=-0.09; spread=2.2bps",
-    "  stat_arb: score -0.10, conf 0.07 | pair vs BTCUSDT: corr=0.92, beta=0.74, spread z=+0.24",
+    "  technical: score +0.36, conf 0.92 | momentum(168)=1.01; MACD hist/ATR=0.04",
+    "  price_action: score -0.20, conf 0.30 | swing structure=+0.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.25",
+    "  mean_reversion: score +0.30, conf 0.34 | z-score vs 50-bar mean=-1.40; RSI(3)=58",
+    "  liquidity_flow: score -0.13, conf 0.60 | order-book imbalance (±25bps)=+0.14; spread=2.2bps",
+    "  stat_arb: score +0.12, conf 0.09 | pair vs BTCUSDT: corr=0.92, beta=0.74, spread z=-0.29",
     "  sentiment: score +0.57, conf 0.43 | Fear & Greed = 13 (extreme fear), 7-day change -1",
     "  fundamental: ABSTAINS - no macro calendar / fundamental feed configured",
     "ROUND 2 - cross-examination",
-    "  strongest bull (mean_reversion): z-score vs 50-bar mean=-2.31",
-    "  strongest bear (liquidity_flow): order-book imbalance (±25bps)=-0.09",
-    "ROUND 3 - synthesis: edge +0.335, disagreement 0.38, conviction 0.208",
+    "  strongest bull (technical): momentum(168)=1.01",
+    "  strongest bear (liquidity_flow): order-book imbalance (±25bps)=+0.14",
+    "ROUND 3 - synthesis: edge +0.328, disagreement 0.25, conviction 0.246",
     "DECISION: stand aside - no validated strategy has an opinion - discretionary views alone may not open trades"
    ],
    "risk": null,
    "forecast": {
     "scenarios": {
      "horizon_bars": 24,
-     "basis": "3944 past bars in regime 'low_volatility'",
+     "basis": "352 past bars in regime 'strong_trend_up'",
      "kind": "historical frequency, not a guarantee",
      "bullish": {
-      "move": 0.013609708806268639,
-      "freq": 0.26546653144016225
+      "move": 0.018315263205148473,
+      "freq": 0.21875
      },
      "neutral": {
       "range": [
-       -0.005635608780447544,
-       0.006340434973711275
+       -0.011227475911684808,
+       0.007103289886672826
       ],
-      "freq": 0.4685598377281947
+      "freq": 0.5056818181818182
      },
      "bearish": {
-      "move": -0.014688385960817696,
-      "freq": 0.265973630831643
+      "move": -0.021666042962532404,
+      "freq": 0.2755681818181818
      },
      "unexpected_event": {
-      "down_tail": -0.06186002280258289,
-      "up_tail": 0.042866175173647915,
+      "down_tail": -0.0874204412410622,
+      "up_tail": 0.0904466334938446,
       "freq": 0.02
      }
     },
     "model": {
      "status": "uncalibrated",
      "p_up": null,
-     "oos_ece": 0.0387,
-     "oos_brier": 0.253,
-     "base_brier": 0.2494,
+     "oos_ece": 0.0388,
+     "oos_brier": 0.2529,
+     "base_brier": 0.2495,
      "horizon_bars": 24,
      "note": "model is not reliably better than a coin flip out-of-sample; no probability shown"
     }
    }
   },
   "XRPUSDT": {
-   "price": 0.7801,
+   "price": 0.7605,
    "regime": {
-    "label": "weak_trend",
-    "label_ar": "اتجاه ضعيف",
-    "confidence": 0.5,
-    "cluster": 2,
-    "novelty": 0.376,
+    "label": "low_volatility",
+    "label_ar": "هدوء",
+    "confidence": 0.966,
+    "cluster": 0,
+    "novelty": 0.991,
     "evidence": {
-     "er": 0.44,
-     "adx": 37.525,
-     "mom_168": 0.285,
-     "vol_pct": 0.184,
-     "ret_1": 0.097,
-     "volume_z": -0.468,
-     "z200": -0.223
+     "er": 0.773,
+     "adx": 55.309,
+     "mom_168": 0.268,
+     "vol_pct": 0.034,
+     "ret_1": -1.288,
+     "volume_z": 1.354,
+     "z200": -1.007
     },
     "family_weights": {
-     "momentum": 0.6,
-     "breakout": 0.5,
-     "mean_reversion": 0.5,
-     "volatility": 0.5
+     "momentum": 0.5,
+     "breakout": 0.6,
+     "mean_reversion": 0.8,
+     "volatility": 1.0
     }
    },
    "direction": 0,
-   "conviction": 0.0966,
+   "conviction": 0.0676,
    "action": "لا شيء",
-   "explanation_ar": "🔎 XRPUSDT: السوق دلوقتي في حالة «اتجاه ضعيف».\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 10%، والاختلاف بينهم 48%.\n✋ السبب: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.\n✅ الإجراء: لا شيء",
+   "explanation_ar": "🔎 XRPUSDT: السوق دلوقتي في حالة «هدوء».\n⚠️ الوضع الحالي غريب مقارنة بالتاريخ، فالبرنامج بيدرسه بحذر.\n🧠 نتيجة نقاش الوكلاء: انتظار بدون صفقة، قوة الإشارة 7%، والاختلاف بينهم 50%.\n✋ السبب: حالة السوق مختلفة عن أي حاجة شافها قبل كده.\n🥊 المحلل المعاكس اعترض: 1 اعتراض.\n✅ الإجراء: لا شيء",
    "opinions": [
     {
      "agent": "market_intelligence",
      "score": 0.0,
-     "confidence": 0.406,
+     "confidence": 0.4873469999999999,
      "style": "context",
      "evidence": [
-      "regime=weak_trend (conf 0.50)",
-      "novelty=0.38",
-      "cluster=2"
+      "regime=low_volatility (conf 0.97)",
+      "novelty=0.99",
+      "cluster=0",
+      "market state is unusual vs history: rules are less reliable"
      ],
      "invalidation": "regime label flips on next bars",
      "abstain": false,
-     "adjusted_confidence": 0.406,
+     "adjusted_confidence": 0.4873469999999999,
      "challenges": []
     },
     {
@@ -1843,28 +1867,28 @@
     },
     {
      "agent": "technical",
-     "score": -0.12714612368491832,
-     "confidence": 0.9381332252637075,
+     "score": -0.07342147664268817,
+     "confidence": 1.0,
      "style": "trend",
      "evidence": [
-      "momentum(168)=0.29",
-      "MACD hist/ATR=-0.35",
-      "RSI=28",
-      "ADX=38"
+      "momentum(168)=0.27",
+      "MACD hist/ATR=-0.15",
+      "RSI=21",
+      "ADX=55"
      ],
      "invalidation": "momentum turns negative / ADX collapses below 15",
      "abstain": false,
-     "adjusted_confidence": 0.9381332252637075,
+     "adjusted_confidence": 1.0,
      "challenges": []
     },
     {
      "agent": "price_action",
-     "score": -0.8924590163934427,
+     "score": -1.0,
      "confidence": 0.7,
      "style": "trend",
      "evidence": [
       "swing structure=-1.0 (HH/HL=+1, LH/LL=-1)",
-      "position in 100-bar range=0.13"
+      "position in 100-bar range=-0.01"
      ],
      "invalidation": "break of the last confirmed swing low/high",
      "abstain": false,
@@ -1873,32 +1897,32 @@
     },
     {
      "agent": "mean_reversion",
-     "score": 0.7381981189098225,
-     "confidence": 0.5595854922279795,
+     "score": 0.8076760278554096,
+     "confidence": 0.22742474916388022,
      "style": "reversion",
      "evidence": [
-      "z-score vs 50-bar mean=-2.73",
-      "RSI(3)=24",
-      "efficiency ratio=0.44"
+      "z-score vs 50-bar mean=-2.17",
+      "RSI(3)=9",
+      "efficiency ratio=0.77"
      ],
      "invalidation": "price keeps extending with rising efficiency ratio (a real trend)",
      "abstain": false,
-     "adjusted_confidence": 0.47564766839378253,
+     "adjusted_confidence": 0.13645484949832812,
      "challenges": [
-      "its camp's best argument was weaker than the other side's"
+      "contrarian challenges cut confidence x0.60"
      ]
     },
     {
      "agent": "liquidity_flow",
-     "score": -0.3339795430747413,
+     "score": -0.160160981212979,
      "confidence": 0.6000000000000001,
      "style": "flow",
      "evidence": [
-      "order-book imbalance (±25bps)=-0.15",
+      "order-book imbalance (±25bps)=+0.12",
       "spread=1.3bps",
       "funding=0.0100% (positive = longs crowded)",
-      "OI 24-bar change=+21.8% with price -2.9%",
-      "volume z-score=-0.47"
+      "OI 24-bar change=+8.0% with price -5.2%",
+      "volume z-score=1.35"
      ],
      "invalidation": "imbalance flips / funding normalises",
      "abstain": false,
@@ -1907,16 +1931,19 @@
     },
     {
      "agent": "stat_arb",
-     "score": 0.21139972771113286,
-     "confidence": 0.1517801330673623,
+     "score": 0.8482238184315447,
+     "confidence": 0.6101402675507688,
      "style": "relative",
      "evidence": [
-      "pair vs SOLUSDT: corr=0.86, beta=0.78, spread z=-0.53"
+      "pair vs SOLUSDT: corr=0.86, beta=0.78, spread z=-2.12"
      ],
      "invalidation": "correlation breaks down (corr < 0.5) or spread keeps widening",
      "abstain": false,
-     "adjusted_confidence": 0.1517801330673623,
-     "challenges": []
+     "adjusted_confidence": 0.3111715364508921,
+     "challenges": [
+      "its camp's best argument was weaker than the other side's",
+      "contrarian challenges cut confidence x0.60"
+     ]
     },
     {
      "agent": "sentiment",
@@ -1928,8 +1955,10 @@
      ],
      "invalidation": "sentiment keeps getting more extreme in the same direction",
      "abstain": false,
-     "adjusted_confidence": 0.4266666666666667,
-     "challenges": []
+     "adjusted_confidence": 0.256,
+     "challenges": [
+      "contrarian challenges cut confidence x0.60"
+     ]
     },
     {
      "agent": "fundamental",
@@ -1951,88 +1980,89 @@
     "icon": "⏸️",
     "title_ar": "استنى في XRP",
     "lines_ar": [
-     "مفيش فرصة مؤكدة دلوقتي: لسه مفيش استراتيجية نجحت في كل الاختبارات على العملة دي.",
-     "نسبة الخطر: 30% (متوسط 🟡). أهم الأسباب: اختلاف الوكلاء (80%), ضعف الإشارة (76%), حالة السوق (40%)"
+     "مفيش فرصة مؤكدة دلوقتي: حالة السوق مختلفة عن أي حاجة شافها قبل كده.",
+     "نسبة الخطر: 35% (متوسط 🟡). أهم الأسباب: اختلاف الوكلاء (83%), ضعف الإشارة (83%), غرابة الوضع (98%)"
     ],
     "risk": {
-     "score": 30.3,
+     "score": 35.0,
      "level_ar": "متوسط 🟡",
      "factors": {
-      "volatility": 0.11,
-      "regime": 0.4,
-      "novelty": 0.0,
-      "disagreement": 0.801,
-      "uncertainty": 0.758,
-      "stop_distance": 0.158,
+      "volatility": 0.04,
+      "regime": 0.2,
+      "novelty": 0.978,
+      "disagreement": 0.832,
+      "uncertainty": 0.831,
+      "stop_distance": 0.174,
       "crowding": 0.0,
       "portfolio_heat": 0.0,
       "events": 0.0,
       "track_record": 0.5
      },
      "top_reasons_ar": [
-      "اختلاف الوكلاء (80%)",
-      "ضعف الإشارة (76%)",
-      "حالة السوق (40%)"
+      "اختلاف الوكلاء (83%)",
+      "ضعف الإشارة (83%)",
+      "غرابة الوضع (98%)"
      ],
-     "size_multiplier": 0.867,
+     "size_multiplier": 0.8,
      "blocked": false,
      "loss_if_stopped_pct": null,
      "loss_probability": null,
      "loss_probability_basis": null,
      "extra": {
-      "stop_pct": 2.42
+      "stop_pct": 2.57
      }
     }
    },
    "transcript": [
     "ROUND 1 - independent opinions",
-    "  market_intelligence: score +0.00, conf 0.41 | regime=weak_trend (conf 0.50); novelty=0.38",
+    "  market_intelligence: score +0.00, conf 0.49 | regime=low_volatility (conf 0.97); novelty=0.99",
     "  quant_research: ABSTAINS - no validated strategy for this symbol yet",
-    "  technical: score -0.13, conf 0.94 | momentum(168)=0.29; MACD hist/ATR=-0.35",
-    "  price_action: score -0.89, conf 0.70 | swing structure=-1.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=0.13",
-    "  mean_reversion: score +0.74, conf 0.56 | z-score vs 50-bar mean=-2.73; RSI(3)=24",
-    "  liquidity_flow: score -0.33, conf 0.60 | order-book imbalance (±25bps)=-0.15; spread=1.3bps",
-    "  stat_arb: score +0.21, conf 0.15 | pair vs SOLUSDT: corr=0.86, beta=0.78, spread z=-0.53",
+    "  technical: score -0.07, conf 1.00 | momentum(168)=0.27; MACD hist/ATR=-0.15",
+    "  price_action: score -1.00, conf 0.70 | swing structure=-1.0 (HH/HL=+1, LH/LL=-1); position in 100-bar range=-0.01",
+    "  mean_reversion: score +0.81, conf 0.23 | z-score vs 50-bar mean=-2.17; RSI(3)=9",
+    "  liquidity_flow: score -0.16, conf 0.60 | order-book imbalance (±25bps)=+0.12; spread=1.3bps",
+    "  stat_arb: score +0.85, conf 0.61 | pair vs SOLUSDT: corr=0.86, beta=0.78, spread z=-2.12",
     "  sentiment: score +0.57, conf 0.43 | Fear & Greed = 13 (extreme fear), 7-day change -1",
     "  fundamental: ABSTAINS - no macro calendar / fundamental feed configured",
     "ROUND 2 - cross-examination",
-    "  strongest bull (mean_reversion): z-score vs 50-bar mean=-2.73",
+    "  strongest bull (stat_arb): pair vs SOLUSDT: corr=0.86, beta=0.78, spread z=-2.12",
     "  strongest bear (price_action): swing structure=-1.0 (HH/HL=+1, LH/LL=-1)",
-    "ROUND 3 - synthesis: edge +0.186, disagreement 0.48, conviction 0.097",
-    "DECISION: stand aside - no validated strategy has an opinion - discretionary views alone may not open trades"
+    "  contrarian: market state is stranger than 99% of history: past patterns may not hold (severity 0.4)",
+    "ROUND 3 - synthesis: edge +0.135, disagreement 0.50, conviction 0.068",
+    "DECISION: stand aside - market state unlike anything in history - investigate, don't trade"
    ],
    "risk": null,
    "forecast": {
     "scenarios": {
      "horizon_bars": 24,
-     "basis": "7659 past bars in regime 'weak_trend'",
+     "basis": "3461 past bars in regime 'low_volatility'",
      "kind": "historical frequency, not a guarantee",
      "bullish": {
-      "move": 0.01990815406694139,
-      "freq": 0.22326674500587543
+      "move": 0.017505914160189207,
+      "freq": 0.19503033805258596
      },
      "neutral": {
       "range": [
-       -0.012039230863626531,
-       0.006856621414163937
+       -0.01255987227248545,
+       0.0065996547872881894
       ],
-      "freq": 0.4897506201854028
+      "freq": 0.5238370413175383
      },
      "bearish": {
-      "move": -0.025974194022591265,
-      "freq": 0.28698263480872177
+      "move": -0.027307605506657673,
+      "freq": 0.28113262062987576
      },
      "unexpected_event": {
-      "down_tail": -0.09425209808139765,
-      "up_tail": 0.09299027501982983,
+      "down_tail": -0.09222194951608534,
+      "up_tail": 0.11183864027183522,
       "freq": 0.02
      }
     },
     "model": {
      "status": "uncalibrated",
      "p_up": null,
-     "oos_ece": 0.0432,
-     "oos_brier": 0.2516,
+     "oos_ece": 0.0423,
+     "oos_brier": 0.2515,
      "base_brier": 0.2486,
      "horizon_bars": 24,
      "note": "model is not reliably better than a coin flip out-of-sample; no probability shown"
@@ -2216,7 +2246,7 @@
   "risk": "balanced"
  },
  "guidance": {
-  "market_risk": 23.2,
+  "market_risk": 25.8,
   "market_risk_ar": "منخفض",
   "do_ar": [
    "السوق هادي نسبيًا. نفّذ الإشارات بالحجم المكتوب بس.",
@@ -2233,45 +2263,45 @@
  "agents": [
   {
    "agent": "technical",
-   "calls": 343,
-   "hit_rate": 0.4489795918367347,
-   "brier": 0.27836467604477744,
-   "reliability": 0.452
+   "calls": 351,
+   "hit_rate": 0.43874643874643876,
+   "brier": 0.27885397600483697,
+   "reliability": 0.442
   },
   {
    "agent": "price_action",
-   "calls": 393,
-   "hit_rate": 0.37150127226463103,
-   "brier": 0.328827679259463,
-   "reliability": 0.378
+   "calls": 402,
+   "hit_rate": 0.3681592039800995,
+   "brier": 0.3277670285226699,
+   "reliability": 0.374
   },
   {
    "agent": "mean_reversion",
-   "calls": 377,
-   "hit_rate": 0.5888594164456233,
-   "brier": 0.24775261461013118,
-   "reliability": 0.584
+   "calls": 382,
+   "hit_rate": 0.5863874345549738,
+   "brier": 0.24791925648285032,
+   "reliability": 0.582
   },
   {
    "agent": "stat_arb",
-   "calls": 374,
-   "hit_rate": 0.5,
-   "brier": 0.25737395080014247,
-   "reliability": 0.5
+   "calls": 382,
+   "hit_rate": 0.5078534031413613,
+   "brier": 0.25705742886405974,
+   "reliability": 0.507
   },
   {
    "agent": "sentiment",
-   "calls": 436,
-   "hit_rate": 0.49311926605504586,
-   "brier": 0.2693358899136732,
-   "reliability": 0.493
+   "calls": 446,
+   "hit_rate": 0.4820627802690583,
+   "brier": 0.2706825826808637,
+   "reliability": 0.483
   },
   {
    "agent": "liquidity_flow",
-   "calls": 250,
-   "hit_rate": 0.46,
-   "brier": 0.25748838826439896,
-   "reliability": 0.463
+   "calls": 253,
+   "hit_rate": 0.466403162055336,
+   "brier": 0.25675213650622797,
+   "reliability": 0.469
   },
   {
    "agent": "market_intelligence",
